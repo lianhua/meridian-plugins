@@ -118,10 +118,10 @@ mod guest {
 
     fn server_message(v: &Value) -> String {
         for key in ["message", "error", "msg"] {
-            if let Some(s) = v.get(key).and_then(Value::as_str) {
-                if !s.is_empty() {
-                    return s.chars().take(80).collect();
-                }
+            if let Some(s) = v.get(key).and_then(Value::as_str)
+                && !s.is_empty()
+            {
+                return s.chars().take(80).collect();
             }
         }
         "服务器没有说明原因".to_owned()
@@ -183,10 +183,7 @@ mod guest {
         // 115 rate-limits hard (about 2 req/s); keep the two calls apart.
         std::thread::sleep(Duration::from_millis(1200));
         let ts = now_unix();
-        let form = format!(
-            "token={}&token_time={ts}",
-            checkin::points_token(&uid, ts)
-        );
+        let form = format!("token={}&token_time={ts}", checkin::points_token(&uid, ts));
         let mut post_headers = headers;
         post_headers.push((
             "content-type".to_owned(),
@@ -218,8 +215,7 @@ mod guest {
 
     fn checkin_quark(sign: bool) -> String {
         let Some(pasted) = secret("quark_params") else {
-            return "夸克：还没填抓包参数（设置里粘贴含 kps/sign/vcode 的链接或参数串）"
-                .to_owned();
+            return "夸克：还没填抓包参数（设置里粘贴含 kps/sign/vcode 的链接或参数串）".to_owned();
         };
         let Some((kps, sign_param, vcode)) = checkin::quark_params(&pasted) else {
             return "夸克：参数里缺 kps/sign/vcode，检查粘贴的内容".to_owned();
@@ -231,7 +227,8 @@ mod guest {
             checkin::encode_query_value(&vcode)
         );
         let headers = vec![("accept".to_owned(), "application/json".to_owned())];
-        let info_url = format!("https://drive-m.quark.cn/1/clouddrive/capacity/growth/info?{query}");
+        let info_url =
+            format!("https://drive-m.quark.cn/1/clouddrive/capacity/growth/info?{query}");
         let (status, body) = match http("GET", info_url, headers.clone(), None) {
             Ok(r) => r,
             Err(e) => return format!("夸克：查状态失败（{e}）"),
@@ -255,7 +252,8 @@ mod guest {
             return "夸克：今天还没签".to_owned();
         }
         std::thread::sleep(Duration::from_millis(800));
-        let sign_url = format!("https://drive-m.quark.cn/1/clouddrive/capacity/growth/sign?{query}");
+        let sign_url =
+            format!("https://drive-m.quark.cn/1/clouddrive/capacity/growth/sign?{query}");
         let mut post_headers = headers;
         post_headers.push(("content-type".to_owned(), "application/json".to_owned()));
         match http(
@@ -285,10 +283,10 @@ mod guest {
     }
 
     fn load_or_make_plan(cfg: &Value, date: &str) -> Value {
-        if let Some(bytes) = host_kv::get(&plan_key(date)).ok().flatten() {
-            if let Ok(plan) = serde_json::from_slice::<Value>(&bytes) {
-                return plan;
-            }
+        if let Some(bytes) = host_kv::get(&plan_key(date)).ok().flatten()
+            && let Ok(plan) = serde_json::from_slice::<Value>(&bytes)
+        {
+            return plan;
         }
         let start_hour = setting_num(cfg, "window_start_hour", 7).clamp(0, 23) as u32;
         let end_hour = setting_num(cfg, "window_end_hour", 11).clamp(0, 23) as u32;
@@ -342,15 +340,16 @@ mod guest {
             if !enabled || truthy(plan.get(done_key)) {
                 continue;
             }
-            let target = plan
-                .get(target_key)
-                .and_then(Value::as_u64)
-                .unwrap_or(0) as u32;
+            let target = plan.get(target_key).and_then(Value::as_u64).unwrap_or(0) as u32;
             if !manual && now.minute_of_day < target {
                 lines.push(format!(
                     "计划 {} 签{}",
                     checkin::fmt_minute(target),
-                    if done_key == "done_115" { "115" } else { "夸克" }
+                    if done_key == "done_115" {
+                        "115"
+                    } else {
+                        "夸克"
+                    }
                 ));
                 continue;
             }
@@ -382,11 +381,11 @@ mod guest {
         let mut lines = vec![format!(
             "{} 计划：115 {} / 夸克 {}{}",
             now.date,
+            checkin::fmt_minute(plan.get("target_115").and_then(Value::as_u64).unwrap_or(0) as u32),
             checkin::fmt_minute(
-                plan.get("target_115").and_then(Value::as_u64).unwrap_or(0) as u32
-            ),
-            checkin::fmt_minute(
-                plan.get("target_quark").and_then(Value::as_u64).unwrap_or(0) as u32
+                plan.get("target_quark")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0) as u32
             ),
             if truthy(plan.get("skip_today")) {
                 "（今天随机漏签）"

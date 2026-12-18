@@ -207,7 +207,11 @@ pub fn make_plan(
         second = rng.range(start, end);
     }
     if first.abs_diff(second) < min_gap_minutes {
-        second = if first - start >= end - first { start } else { end };
+        second = if first - start >= end - first {
+            start
+        } else {
+            end
+        };
     }
     // Randomise which drive goes first.
     let (target_115, target_quark) = if rng.chance_percent(50) {
@@ -243,14 +247,8 @@ mod tests {
 
     #[test]
     fn sha1_known_vectors() {
-        assert_eq!(
-            sha1_hex(b"abc"),
-            "a9993e364706816aba3e25717850c26c9cd0d89d"
-        );
-        assert_eq!(
-            sha1_hex(b""),
-            "da39a3ee5e6b4b0d3255bef9560187afd80709"
-        );
+        assert_eq!(sha1_hex(b"abc"), "a9993e364706816aba3e25717850c26c9cd0d89d");
+        assert_eq!(sha1_hex(b""), "da39a3ee5e6b4b0d3255bfef95601890afd80709");
         assert_eq!(
             sha1_hex(b"The quick brown fox jumps over the lazy dog"),
             "2fd4e1c67a2d28fced849ee1bb76e7391b93eb12"
