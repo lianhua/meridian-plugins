@@ -1,0 +1,23 @@
+[plugin]
+id = "io.github.lianhua.md3-theme"
+name = "MD3 全局主题"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["theme"]
+allow_clone = false
+min_meridian_version = "0.1.9"
+license = "MIT"
+author = "lianhua"
+homepage = "https://github.com/lianhua/meridian-plugins/tree/main/plugins/md3-theme"
+description = "Material Design 3 / Material You 风格全局主题：四种种子色、明暗双色板、毛玻璃表面，可选自定义壁纸。"
+
+[permissions]
+http_domains = []
+config_domains = ["wallpaper_url", "wallpaper_cdn_url"]
+events = []
+secrets = []
+
+[ui]
+schema = "ui/schema.json"
