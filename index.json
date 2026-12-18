@@ -13,7 +13,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.0",
       "name": "网盘签到",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.drive-checkin-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.drive-checkin-0.1.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -27,9 +27,9 @@
           "quark_params"
         ]
       },
-      "sha256": "3ab2e83135cc613ed28f928119879d5df3c82d2e98f6c62a1cb5f3a44f9d1c52",
-      "size": 69321,
-      "version": "0.1.0"
+      "sha256": "676092021706e7b3e9804562af3844669ec14e7ec3578de9d832f12ead298aff",
+      "size": 70184,
+      "version": "0.1.1"
     }
   ],
   "schema": 1
