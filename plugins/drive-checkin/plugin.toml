@@ -1,0 +1,24 @@
+[plugin]
+id = "io.github.lianhua.drive-checkin"
+name = "网盘签到"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["task"]
+allow_clone = true
+min_meridian_version = "0.1.0"
+description = "115 积分签到 + 夸克领空间签到，每天在设定时段内随机时刻执行"
+author = "lianhua"
+license = "MIT"
+homepage = "https://github.com/lianhua/meridian-plugins"
+
+[permissions]
+http_domains = ["proapi.115.com", "points.115.com", "drive-m.quark.cn"]
+config_domains = []
+events = []
+secrets = ["cookie_115", "quark_params"]
+library = []
+
+[ui]
+schema = "ui/schema.json"

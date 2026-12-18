@@ -1,5 +1,4 @@
 # Repository settings read by `cargo xtask package`.
-# Forking this repository? Change these two lines to your own.
-name = "Meridian 官方插件"
+name = "连华的插件"
 # Packages are uploaded as assets of one GitHub Release named `packages`.
-package_base_url = "https://github.com/Alumos/meridian-plugins/releases/download/packages"
+package_base_url = "https://github.com/lianhua/meridian-plugins/releases/download/packages"
