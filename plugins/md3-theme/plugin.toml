@@ -1,7 +1,7 @@
 [plugin]
 id = "io.github.lianhua.md3-theme"
 name = "MD3 全局主题"
-version = "0.1.0"
+version = "0.1.1"
 api_version = "1.0"
 runtime = "wasm"
 entry = "plugin.wasm"

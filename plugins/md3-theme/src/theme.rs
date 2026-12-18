@@ -64,28 +64,31 @@ struct Scheme {
 fn schemes(palette: &Palette) -> (Scheme, Scheme) {
     match palette {
         // Seed #0E7490-ish teal, MD3 tonal ramp.
+        // Revised after user feedback: neutral surfaces (posters carry the
+        // colour), deep teal #0E7490 only as accent; no mint wash in light
+        // mode and no bright cyan in dark mode.
         Palette::Teal => (
             Scheme {
-                canvas: "#F4FAFB",
-                elevated: "#EAF2F3",
-                popover: "#E2ECEC",
-                accent: "#00696D",
+                canvas: "#F6F7F7",
+                elevated: "#FFFFFF",
+                popover: "#EEF1F1",
+                accent: "#0E7490",
                 secondary: "#4A6364",
-                ink: ["#161D1D", "#3F4848", "#6F7979"],
-                line: "#BEC8C84d",
-                stronger: "#6F797980",
-                subtle: "#00696D14",
+                ink: ["#191D1E", "#454E50", "#687174"],
+                line: "#D8DEDE4d",
+                stronger: "#68717480",
+                subtle: "#0E749014",
             },
             Scheme {
-                canvas: "#0E1515",
-                elevated: "#161D1D",
-                popover: "#1E2828",
-                accent: "#4CD6DA",
-                secondary: "#B1CCCD",
-                ink: ["#DCE4E4", "#BEC8C8", "#899393"],
-                line: "#3F48484d",
-                stronger: "#89939380",
-                subtle: "#4CD6DA14",
+                canvas: "#101214",
+                elevated: "#1A1D20",
+                popover: "#23272C",
+                accent: "#5FB8CC",
+                secondary: "#8FB6BE",
+                ink: ["#ECEEF0", "#C3C9CE", "#9AA3AB"],
+                line: "#2E33384d",
+                stronger: "#9AA3AB80",
+                subtle: "#5FB8CC14",
             },
         ),
         // MD3 baseline seed #6750A4.
@@ -252,7 +255,7 @@ mod tests {
                 spec["light_tokens"]["--mrd-accent"].clone()
             })
             .collect();
-        assert_eq!(accents, ["#00696D", "#6750A4", "#386A20", "#9A4600"]);
+        assert_eq!(accents, ["#0E7490", "#6750A4", "#386A20", "#9A4600"]);
     }
 
     #[test]
@@ -260,7 +263,7 @@ mod tests {
         let spec = resolve("{}", 0);
         assert!(spec["wallpaper"].is_null());
         assert_eq!(spec["button_style"], "default");
-        assert_eq!(spec["light_tokens"]["--mrd-accent"], "#00696D");
+        assert_eq!(spec["light_tokens"]["--mrd-accent"], "#0E7490");
     }
 
     #[test]
