@@ -27,9 +27,35 @@
           "quark_params"
         ]
       },
-      "sha256": "676092021706e7b3e9804562af3844669ec14e7ec3578de9d832f12ead298aff",
-      "size": 70184,
+      "sha256": "f859c1ae2561e534be33a531a70158d6af754d6b636148ef40bf0e257afcc239",
+      "size": 70179,
       "version": "0.1.1"
+    },
+    {
+      "api_version": "1.0",
+      "author": "lianhua",
+      "capabilities": [
+        "theme"
+      ],
+      "description": "Material Design 3 / Material You 风格全局主题：四种种子色、明暗双色板、毛玻璃表面，可选自定义壁纸。",
+      "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/md3-theme",
+      "id": "io.github.lianhua.md3-theme",
+      "license": "MIT",
+      "min_meridian_version": "0.1.9",
+      "name": "MD3 全局主题",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.md3-theme-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [
+          "wallpaper_url",
+          "wallpaper_cdn_url"
+        ],
+        "http_domains": [],
+        "library": [],
+        "secrets": []
+      },
+      "sha256": "cf50234b2042adc625cb62089afc290835f06900e2a0648f6342497a28ce6bd5",
+      "size": 66660,
+      "version": "0.1.0"
     }
   ],
   "schema": 1
