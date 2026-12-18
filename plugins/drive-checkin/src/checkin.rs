@@ -75,6 +75,44 @@ pub fn uid_from_cookie(cookie: &str) -> Option<String> {
     None
 }
 
+/// Maps a 115 cookie's ssoent (the middle part of `UID=<uid>_<ssoent>_...`)
+/// to the `{app}` path segment the points-sign API expects, so the user
+/// never has to pick a login channel by hand and get it wrong. The table
+/// follows p115client's AVAILABLE_APPS. `A1` is the web login, which the
+/// points API rejects; it maps to "web" so the caller can say so plainly.
+pub fn app_from_cookie(cookie: &str) -> Option<&'static str> {
+    for pair in cookie.split(';') {
+        let pair = pair.trim();
+        if let Some(value) = pair.strip_prefix("UID=") {
+            let ssoent = value.split('_').nth(1)?;
+            return Some(match ssoent {
+                "A1" => "web",
+                "D1" => "ios",
+                "D3" => "115ios",
+                "F1" => "android",
+                "F3" => "115android",
+                "H1" => "ipad",
+                "H3" => "115ipad",
+                "I1" => "tv",
+                "I2" => "apple_tv",
+                "M1" => "qandriod",
+                "N1" => "qios",
+                "O1" => "qipad",
+                "P1" => "os_windows",
+                "P2" => "os_mac",
+                "P3" => "os_linux",
+                "P7" => "os_harmony",
+                "R1" => "wechatmini",
+                "R2" => "alipaymini",
+                "S1" => "harmony",
+                "S2" => "qharmony",
+                _ => return None,
+            });
+        }
+    }
+    None
+}
+
 /// Pulls `kps`, `sign` and `vcode` out of whatever the user pasted: a full
 /// captured drive-m URL, a bare query string, or `kps=..&sign=..&vcode=..`.
 /// Values are returned exactly as pasted (still percent-encoded if they were).
@@ -262,6 +300,22 @@ mod tests {
             Some("12345678")
         );
         assert_eq!(uid_from_cookie("CID=x; SEID=y"), None);
+    }
+
+    #[test]
+    fn app_from_cookie_maps_ssoent() {
+        // I2 is the Apple TV login shown in Meridian's account pool.
+        assert_eq!(
+            app_from_cookie("UID=7906050_I2_1700000000; CID=x"),
+            Some("apple_tv")
+        );
+        assert_eq!(
+            app_from_cookie("CID=x; UID=123_R2_1700000000"),
+            Some("alipaymini")
+        );
+        assert_eq!(app_from_cookie("UID=123_A1_1700000000"), Some("web"));
+        assert_eq!(app_from_cookie("UID=123_Z9_1700000000"), None);
+        assert_eq!(app_from_cookie("CID=x; SEID=y"), None);
     }
 
     #[test]

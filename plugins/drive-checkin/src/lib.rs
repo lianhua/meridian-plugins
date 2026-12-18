@@ -148,7 +148,18 @@ mod guest {
             return "115：cookie 里找不到 UID，检查是不是填全了（要含 UID/CID/KID/SEID）"
                 .to_owned();
         };
-        let app = setting_str(cfg, "app_115").unwrap_or_else(|| "alipaymini".to_owned());
+        // The cookie itself says which client it came from (UID's ssoent);
+        // trust that over the manual setting so a mismatched channel pick
+        // can never break sign-in. The setting is only a fallback.
+        let app = match checkin::app_from_cookie(&cookie) {
+            Some("web") => {
+                return "115：这是网页端登录的 cookie，积分签到接口不认。要用小程序/App 端扫码登录拿到的 cookie".to_owned();
+            }
+            Some(app) => app.to_owned(),
+            None => setting_str(cfg, "app_115")
+                .filter(|a| a != "auto")
+                .unwrap_or_else(|| "alipaymini".to_owned()),
+        };
         let url = format!("https://proapi.115.com/{app}/2.0/user/points_sign");
         let headers = vec![
             ("cookie".to_owned(), cookie),
@@ -204,7 +215,7 @@ mod guest {
                 format!("115：签到成功{points}{days}")
             }
             Ok((status, body)) => format!(
-                "115：签到失败（HTTP {status}，{}）。cookie 可能已失效，或登录端和设置里的「登录渠道」对不上",
+                "115：签到失败（HTTP {status}，{}）。cookie 可能已失效，重新拿一份填上",
                 server_message(&body)
             ),
             Err(e) => format!("115：签到请求失败（{e}）"),

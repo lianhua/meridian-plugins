@@ -1,1 +1,128 @@
-{"schema_version":"1.0","sections":[{"actions":[{"id":"checkin_now","label":"立即签到","style":"primary"},{"id":"status","label":"查看状态"}],"fields":[{"default":{"minutes":15,"mode":"interval"},"key":"schedule","label":"定时唤醒（保持间隔模式即可，实际签到时刻在窗口内随机）","type":"schedule"},{"default":7,"key":"window_start_hour","label":"签到窗口开始（时，0-23）","type":"number_input"},{"default":11,"key":"window_end_hour","label":"签到窗口结束（时，含这一小时）","type":"number_input"},{"default":0,"key":"skip_percent","label":"随机漏签概率 %（0=不漏，偶尔漏一天更像真人）","type":"number_input"},{"default":8,"key":"utc_offset_hours","label":"时区偏移（北京时间填 8）","type":"number_input"}],"title":"随机签到"},{"fields":[{"default":true,"key":"enable_115","label":"启用 115 签到","type":"toggle"},{"default":"alipaymini","key":"app_115","label":"cookie 的登录渠道（必须和拿 cookie 的方式一致）","options":[{"label":"支付宝小程序","value":"alipaymini"},{"label":"微信小程序","value":"wechatmini"},{"label":"安卓 App","value":"android"},{"label":"iOS App","value":"ios"},{"label":"Windows 客户端","value":"os_windows"}],"type":"select"},{"key":"cookie_115","label":"115 cookie（含 UID/CID/KID/SEID；网页端 cookie 签不了，要小程序/App 端的）","type":"secret_input","vault_secret":"cookie_115"}],"title":"115 积分签到"},{"fields":[{"default":true,"key":"enable_quark","label":"启用夸克签到","type":"toggle"},{"key":"quark_params","label":"抓包参数（粘贴含 kps/sign/vcode 的完整链接或参数串，约两个月过期）","type":"secret_input","vault_secret":"quark_params"}],"title":"夸克领空间签到"}]}
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "actions": [
+        {
+          "id": "checkin_now",
+          "label": "立即签到",
+          "style": "primary"
+        },
+        {
+          "id": "status",
+          "label": "查看状态"
+        }
+      ],
+      "fields": [
+        {
+          "default": {
+            "minutes": 15,
+            "mode": "interval"
+          },
+          "key": "schedule",
+          "label": "定时唤醒（保持间隔模式即可，实际签到时刻在窗口内随机）",
+          "type": "schedule"
+        },
+        {
+          "default": 7,
+          "key": "window_start_hour",
+          "label": "签到窗口开始（时，0-23）",
+          "type": "number_input"
+        },
+        {
+          "default": 11,
+          "key": "window_end_hour",
+          "label": "签到窗口结束（时，含这一小时）",
+          "type": "number_input"
+        },
+        {
+          "default": 0,
+          "key": "skip_percent",
+          "label": "随机漏签概率 %（0=不漏，偶尔漏一天更像真人）",
+          "type": "number_input"
+        },
+        {
+          "default": 8,
+          "key": "utc_offset_hours",
+          "label": "时区偏移（北京时间填 8）",
+          "type": "number_input"
+        }
+      ],
+      "title": "随机签到"
+    },
+    {
+      "fields": [
+        {
+          "default": true,
+          "key": "enable_115",
+          "label": "启用 115 签到",
+          "type": "toggle"
+        },
+        {
+          "default": "auto",
+          "key": "app_115",
+          "label": "登录渠道（保持「自动识别」即可，插件从 cookie 判断；识别不出才用手选的）",
+          "options": [
+            {
+              "label": "自动识别（推荐）",
+              "value": "auto"
+            },
+            {
+              "label": "支付宝小程序",
+              "value": "alipaymini"
+            },
+            {
+              "label": "微信小程序",
+              "value": "wechatmini"
+            },
+            {
+              "label": "安卓 App",
+              "value": "android"
+            },
+            {
+              "label": "iOS App",
+              "value": "ios"
+            },
+            {
+              "label": "Apple TV 端",
+              "value": "apple_tv"
+            },
+            {
+              "label": "安卓电视端",
+              "value": "tv"
+            },
+            {
+              "label": "Windows 客户端",
+              "value": "os_windows"
+            }
+          ],
+          "type": "select"
+        },
+        {
+          "key": "cookie_115",
+          "label": "115 cookie（含 UID/CID/KID/SEID；网页端 cookie 签不了，要小程序/App 端的，登录端自动识别）",
+          "type": "secret_input",
+          "vault_secret": "cookie_115"
+        }
+      ],
+      "title": "115 积分签到"
+    },
+    {
+      "fields": [
+        {
+          "default": true,
+          "key": "enable_quark",
+          "label": "启用夸克签到",
+          "type": "toggle"
+        },
+        {
+          "key": "quark_params",
+          "label": "抓包参数（粘贴含 kps/sign/vcode 的完整链接或参数串，约两个月过期）",
+          "type": "secret_input",
+          "vault_secret": "quark_params"
+        }
+      ],
+      "title": "夸克领空间签到"
+    }
+  ]
+}
