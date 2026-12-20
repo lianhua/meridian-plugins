@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "连接",
+      "fields": [
+        { "type": "text_input", "key": "greeting", "label": "问候语", "default": "你好，Meridian" },
+        { "type": "text_input", "key": "ping_url", "label": "检测地址", "placeholder": "https://example.com" },
+        { "type": "secret_input", "key": "api_key", "label": "API 密钥", "vault_secret": "api_key" },
+        { "type": "toggle", "key": "enabled_x", "label": "开关", "default": true },
+        { "type": "number_input", "key": "limit", "label": "数量", "default": 10 }
+      ],
+      "actions": [
+        { "id": "hello", "label": "打个招呼", "style": "primary" },
+        { "id": "ping", "label": "检测地址" },
+        { "id": "count", "label": "计数 +1" }
+      ]
+    },
+    {
+      "title": "定时",
+      "fields": [
+        { "type": "schedule", "key": "schedule", "label": "定时运行", "default": { "mode": "daily", "at": "04:00" } }
+      ]
+    }
+  ]
+}
