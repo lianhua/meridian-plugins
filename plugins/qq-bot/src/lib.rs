@@ -93,7 +93,13 @@ fn access_token(app_id: &str, client_secret: &str) -> Result<String, PluginError
         .and_then(Value::as_str)
         .filter(|token| !token.is_empty())
         .map(str::to_owned)
-        .ok_or_else(|| error("QQ_AUTH_FAILED", "QQ 开放平台响应中没有 access_token", false))
+        .ok_or_else(|| {
+            error(
+                "QQ_AUTH_FAILED",
+                "QQ 开放平台响应中没有 access_token",
+                false,
+            )
+        })
 }
 
 fn send_message(text: &str) -> Result<(), PluginError> {
@@ -103,7 +109,11 @@ fn send_message(text: &str) -> Result<(), PluginError> {
         .ok_or_else(|| error("NOT_CONFIGURED", "请先填写接收方 OpenID", false))?;
     let target_type = setting("target_type").unwrap_or_else(|| "user".to_owned());
     if target_type != "user" && target_type != "group" {
-        return Err(error("INVALID_CONFIG", "发送目标必须选择用户私聊或 QQ 群", false));
+        return Err(error(
+            "INVALID_CONFIG",
+            "发送目标必须选择用户私聊或 QQ 群",
+            false,
+        ));
     }
     let client_secret = secret("client_secret")
         .ok_or_else(|| error("NOT_CONFIGURED", "请先填写 QQ 机器人 AppSecret", false))?;
@@ -125,7 +135,10 @@ fn send_message(text: &str) -> Result<(), PluginError> {
     if !(200..300).contains(&status) {
         return Err(error(
             "QQ_SEND_FAILED",
-            format!("QQ 消息发送失败（HTTP {status}）：{}", server_message(&body)),
+            format!(
+                "QQ 消息发送失败（HTTP {status}）：{}",
+                server_message(&body)
+            ),
             status >= 500 || status == 429,
         ));
     }
@@ -163,7 +176,11 @@ impl UiActions for QqBot {
                 send_message("Meridian QQ 机器人通知测试成功。")?;
                 Ok("测试消息已发送".to_owned())
             }
-            other => Err(error("UNKNOWN_ACTION", format!("不支持的操作：{other}"), false)),
+            other => Err(error(
+                "UNKNOWN_ACTION",
+                format!("不支持的操作：{other}"),
+                false,
+            )),
         }
     }
 }

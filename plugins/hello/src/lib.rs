@@ -73,7 +73,10 @@ mod guest {
     }
 
     fn scheduled() -> Result<String, PluginError> {
-        host_log::log("info", &format!("定时任务触发：{}", settings::greeting(&config())));
+        host_log::log(
+            "info",
+            &format!("定时任务触发：{}", settings::greeting(&config())),
+        );
         if settings::boolean(&config(), "enabled_x", true) {
             ping()
         } else {
