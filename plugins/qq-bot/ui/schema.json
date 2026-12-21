@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "QQ 机器人",
+      "fields": [
+        {
+          "type": "text_input",
+          "key": "app_id",
+          "label": "机器人 AppID",
+          "placeholder": "QQ 开放平台 → 开发 → 开发设置"
+        },
+        {
+          "type": "secret_input",
+          "key": "client_secret",
+          "label": "机器人 AppSecret",
+          "vault_secret": "client_secret"
+        },
+        {
+          "type": "select",
+          "key": "target_type",
+          "label": "发送到",
+          "default": "user",
+          "options": [
+            { "value": "user", "label": "用户私聊" },
+            { "value": "group", "label": "QQ群" }
+          ]
+        },
+        {
+          "type": "text_input",
+          "key": "target_id",
+          "label": "接收方 OpenID",
+          "placeholder": "填写 QQ 开放平台事件中的 openid"
+        }
+      ],
+      "actions": [
+        { "id": "test_send", "label": "发送测试消息", "style": "primary" }
+      ]
+    }
+  ]
+}

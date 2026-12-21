@@ -1,0 +1,27 @@
+[plugin]
+id = "io.github.lianhua.qq-bot"
+name = "QQ 机器人通知"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["notifier"]
+allow_clone = true
+min_meridian_version = "0.1.0"
+description = "通过 QQ 官方机器人开放平台发送私聊或群聊通知"
+author = "lianhua"
+license = "MIT"
+homepage = "https://github.com/lianhua/meridian-plugins/tree/main/plugins/qq-bot"
+
+[permissions]
+http_domains = ["bots.qq.com", "api.sgroup.qq.com"]
+config_domains = []
+events = []
+secrets = ["client_secret"]
+library = []
+
+[secret_labels]
+client_secret = "QQ 机器人 ClientSecret"
+
+[ui]
+schema = "ui/schema.json"
