@@ -33,6 +33,35 @@
     },
     {
       "api_version": "1.0",
+      "author": "Your Name",
+      "capabilities": [
+        "task"
+      ],
+      "description": "示例：读取设置、检测地址、带密钥请求、计数存 KV、定时运行",
+      "homepage": "https://github.com/your-name/your-plugins",
+      "id": "com.example.hello",
+      "license": "MIT OR Apache-2.0",
+      "min_meridian_version": "0.1.0",
+      "name": "示例插件",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/com.example.hello-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [
+          "ping_url"
+        ],
+        "http_domains": [
+          "api.example.com"
+        ],
+        "library": [],
+        "secrets": [
+          "api_key"
+        ]
+      },
+      "sha256": "3430679133fca90e1a34bc58298612c626c5fec062ae0123932e5276298d11ac",
+      "size": 32262,
+      "version": "0.1.0"
+    },
+    {
+      "api_version": "1.0",
       "author": "lianhua",
       "capabilities": [
         "theme"
@@ -56,6 +85,34 @@
       "sha256": "4dc219af2fc8e3dfa8074cfd4b74d577746b962c23e30593c01c92a290d7b201",
       "size": 66658,
       "version": "0.1.1"
+    },
+    {
+      "api_version": "1.0",
+      "author": "lianhua",
+      "capabilities": [
+        "notifier"
+      ],
+      "description": "通过 QQ 官方机器人开放平台发送私聊或群聊通知",
+      "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/qq-bot",
+      "id": "io.github.lianhua.qq-bot",
+      "license": "MIT",
+      "min_meridian_version": "0.1.0",
+      "name": "QQ 机器人通知",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.qq-bot-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "bots.qq.com",
+          "api.sgroup.qq.com"
+        ],
+        "library": [],
+        "secrets": [
+          "client_secret"
+        ]
+      },
+      "sha256": "6f139580d987a4bfdff13dd26e8ce8f8581e17ef37b4cb187ad189c14bd03b5f",
+      "size": 49705,
+      "version": "0.1.0"
     }
   ],
   "schema": 1
