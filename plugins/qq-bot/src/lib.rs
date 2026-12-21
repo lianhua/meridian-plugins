@@ -5,9 +5,12 @@ wit_bindgen::generate!({
     path: "../../wit",
 });
 
-use exports::meridian::plugin::notifier::{Guest as Notifier, NotificationMessage};
+use exports::meridian::plugin::notifier::Guest as Notifier;
 use exports::meridian::plugin::ui_actions::Guest as UiActions;
-use meridian::plugin::{host_config, host_http, host_secrets, types::{HttpRequest, PluginError}};
+use meridian::plugin::{
+    host_config, host_http, host_secrets,
+    types::{HttpRequest, NotificationMessage, PluginError},
+};
 use serde_json::{Value, json};
 
 struct QqBot;
@@ -41,7 +44,12 @@ fn secret(key: &str) -> Option<String> {
         .filter(|value| !value.is_empty())
 }
 
-fn request(method: &str, url: &str, headers: Vec<(String, String)>, body: Option<Value>) -> Result<(u16, Value), PluginError> {
+fn request(
+    method: &str,
+    url: &str,
+    headers: Vec<(String, String)>,
+    body: Option<Value>,
+) -> Result<(u16, Value), PluginError> {
     let response = host_http::send(&HttpRequest {
         method: method.to_owned(),
         url: url.to_owned(),
@@ -74,7 +82,10 @@ fn access_token(app_id: &str, client_secret: &str) -> Result<String, PluginError
     if !(200..300).contains(&status) {
         return Err(error(
             "QQ_AUTH_FAILED",
-            format!("获取 QQ 机器人 access token 失败（HTTP {status}）：{}", server_message(&body)),
+            format!(
+                "获取 QQ 机器人 access token 失败（HTTP {status}）：{}",
+                server_message(&body)
+            ),
             status >= 500 || status == 429,
         ));
     }
@@ -86,8 +97,10 @@ fn access_token(app_id: &str, client_secret: &str) -> Result<String, PluginError
 }
 
 fn send_message(text: &str) -> Result<(), PluginError> {
-    let app_id = setting("app_id").ok_or_else(|| error("NOT_CONFIGURED", "请先填写 QQ 机器人 AppID", false))?;
-    let target = setting("target_id").ok_or_else(|| error("NOT_CONFIGURED", "请先填写接收方 OpenID", false))?;
+    let app_id = setting("app_id")
+        .ok_or_else(|| error("NOT_CONFIGURED", "请先填写 QQ 机器人 AppID", false))?;
+    let target = setting("target_id")
+        .ok_or_else(|| error("NOT_CONFIGURED", "请先填写接收方 OpenID", false))?;
     let target_type = setting("target_type").unwrap_or_else(|| "user".to_owned());
     if target_type != "user" && target_type != "group" {
         return Err(error("INVALID_CONFIG", "发送目标必须选择用户私聊或 QQ 群", false));
