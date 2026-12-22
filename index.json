@@ -138,6 +138,37 @@
       "sha256": "6f139580d987a4bfdff13dd26e8ce8f8581e17ef37b4cb187ad189c14bd03b5f",
       "size": 49705,
       "version": "0.1.0"
+    },
+    {
+      "api_version": "1.0",
+      "author": "lianhua",
+      "capabilities": [
+        "subtitle-danmaku"
+      ],
+      "description": "按文件名里的发布组、片源和分辨率给字幕排序，优先对版字幕，治在线字幕货不对版。数据来自 OpenSubtitles，填 API Key 走新接口，不填走免 Key 老接口。",
+      "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/subtitle-match",
+      "id": "io.github.lianhua.subtitle-match",
+      "license": "MIT",
+      "min_meridian_version": "0.1.7",
+      "name": "字幕匹配",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.subtitle-match-0.2.0.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "rest.opensubtitles.org",
+          "dl.opensubtitles.org",
+          "api.opensubtitles.com",
+          "dl.opensubtitles.com"
+        ],
+        "library": [],
+        "secrets": [
+          "api_key",
+          "password"
+        ]
+      },
+      "sha256": "8b1954ed5f68b19cc14189e0d32d5b5f7ddaf1f8ea9f39a4ec536fab341f1161",
+      "size": 109139,
+      "version": "0.2.0"
     }
   ],
   "schema": 1
