@@ -151,7 +151,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.7",
       "name": "字幕匹配",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.subtitle-match-0.2.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.subtitle-match-0.2.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -166,9 +166,9 @@
           "password"
         ]
       },
-      "sha256": "8b1954ed5f68b19cc14189e0d32d5b5f7ddaf1f8ea9f39a4ec536fab341f1161",
-      "size": 109139,
-      "version": "0.2.0"
+      "sha256": "8f63bd6aa53b25edb16b8be5afad583cf208458268236d228375444e4439bf5c",
+      "size": 115399,
+      "version": "0.2.1"
     }
   ],
   "schema": 1
