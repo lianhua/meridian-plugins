@@ -75,11 +75,20 @@ struct Images {
     common: Option<String>,
 }
 
-pub fn items(body: &[u8], min_votes: u64, limit: usize) -> serde_json::Result<Vec<Value>> {
-    let result: SearchResult = serde_json::from_slice(body)?;
+pub fn page_size(body: &[u8]) -> usize {
+    serde_json::from_slice::<SearchResult>(body)
+        .map(|r| r.data.len())
+        .unwrap_or(0)
+}
+
+pub fn items(bodies: &[Vec<u8>], min_votes: u64, limit: usize) -> serde_json::Result<Vec<Value>> {
+    let mut subjects = Vec::new();
+    for body in bodies {
+        let result: SearchResult = serde_json::from_slice(body)?;
+        subjects.extend(result.data);
+    }
     let mut seen = HashSet::new();
-    let mut rows: Vec<(f32, Value)> = result
-        .data
+    let mut rows: Vec<(f32, Value)> = subjects
         .into_iter()
         .filter_map(|s| {
             let rating = s.rating?;
@@ -157,12 +166,35 @@ mod tests {
             {"id":3,"name":"C","name_cn":"","date":"2019-01-01","platform":"剧场版",
              "rating":{"score":8.0,"total":900}}
         ]}"#
-        .as_bytes();
-        let rows = items(fixture, 200, 40).unwrap();
+        .as_bytes()
+        .to_vec();
+        let rows = items(&[fixture], 200, 40).unwrap();
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0]["title"], "C");
         assert_eq!(rows[1]["title"], "甲");
         assert_eq!(rows[0]["release_year"], 2019);
+    }
+
+    #[test]
+    fn merges_pages_and_dedupes() {
+        // 第一页高分但评分人数不够被过滤，第二页补齐；跨页重复只留一条。
+        let page1 = r#"{"data":[
+            {"id":1,"name":"A","name_cn":"甲","rating":{"score":9.5,"total":10}}
+        ]}"#
+        .as_bytes()
+        .to_vec();
+        let page2 = r#"{"data":[
+            {"id":2,"name":"B","name_cn":"乙","rating":{"score":8.5,"total":900}},
+            {"id":2,"name":"B","name_cn":"乙","rating":{"score":8.5,"total":900}},
+            {"id":3,"name":"C","name_cn":"丙","rating":{"score":8.0,"total":500}}
+        ]}"#
+        .as_bytes()
+        .to_vec();
+        assert_eq!(page_size(&page1), 1);
+        let rows = items(&[page1, page2], 200, 40).unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_eq!(rows[0]["title"], "乙");
+        assert_eq!(rows[1]["title"], "丙");
     }
 
     #[test]
