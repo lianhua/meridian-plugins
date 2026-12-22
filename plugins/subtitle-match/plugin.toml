@@ -1,0 +1,23 @@
+[plugin]
+id = "io.github.lianhua.subtitle-match"
+name = "字幕匹配"
+version = "0.2.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["subtitle-danmaku"]
+allow_clone = false
+min_meridian_version = "0.1.7"
+description = "按文件名里的发布组、片源和分辨率给字幕排序，优先对版字幕，治在线字幕货不对版。数据来自 OpenSubtitles，填 API Key 走新接口，不填走免 Key 老接口。"
+author = "lianhua"
+license = "MIT"
+homepage = "https://github.com/lianhua/meridian-plugins/tree/main/plugins/subtitle-match"
+
+[permissions]
+http_domains = ["rest.opensubtitles.org", "dl.opensubtitles.org", "api.opensubtitles.com", "dl.opensubtitles.com"]
+config_domains = []
+events = []
+secrets = ["api_key", "password"]
+
+[ui]
+schema = "ui/schema.json"
