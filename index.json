@@ -43,7 +43,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.7",
       "name": "国漫推荐",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.guoman-picks-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.guoman-picks-0.1.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -52,9 +52,9 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "a1bab210c29817863f21fc56816dbb03a01ae3f8a56ef3ada6b9a6d92f58efcb",
-      "size": 60827,
-      "version": "0.1.0"
+      "sha256": "9eda3fc8f829166de67d578f6458e938397bbd907cd26aa698f2fff199143412",
+      "size": 60680,
+      "version": "0.1.1"
     },
     {
       "api_version": "1.0",
