@@ -94,27 +94,27 @@ pub fn parse_release(name: &str) -> ReleaseInfo {
     // SxxExx
     let bytes = low.as_bytes();
     for i in 0..bytes.len().saturating_sub(5) {
-        if bytes[i] == b's' && bytes[i + 1].is_ascii_digit() && bytes[i + 2].is_ascii_digit() {
-            if bytes[i + 3] == b'e'
-                && bytes[i + 4].is_ascii_digit()
-                && bytes[i + 5].is_ascii_digit()
-            {
-                info.season = low[i + 1..i + 3].parse().ok();
-                info.episode = low[i + 4..i + 6].parse().ok();
-                break;
-            }
+        if bytes[i] == b's'
+            && bytes[i + 1].is_ascii_digit()
+            && bytes[i + 2].is_ascii_digit()
+            && bytes[i + 3] == b'e'
+            && bytes[i + 4].is_ascii_digit()
+            && bytes[i + 5].is_ascii_digit()
+        {
+            info.season = low[i + 1..i + 3].parse().ok();
+            info.episode = low[i + 4..i + 6].parse().ok();
+            break;
         }
     }
 
     // Year: first plausible 19xx/20xx token.
     for tok in low.split(|c: char| !c.is_ascii_digit()) {
-        if tok.len() == 4 {
-            if let Ok(y) = tok.parse::<u16>() {
-                if (1930..=2035).contains(&y) {
-                    info.year = Some(y);
-                    break;
-                }
-            }
+        if tok.len() == 4
+            && let Ok(y) = tok.parse::<u16>()
+            && (1930..=2035).contains(&y)
+        {
+            info.year = Some(y);
+            break;
         }
     }
     info
@@ -144,10 +144,10 @@ pub fn score(file: &ReleaseInfo, cand: &Candidate) -> Option<(f32, Vec<&'static 
             sub.season.or(sub_file.season),
             sub.episode.or(sub_file.episode),
         );
-        if let (Some(ss), Some(se)) = (ss, se) {
-            if ss != fs || se != fe {
-                return None;
-            }
+        if let (Some(ss), Some(se)) = (ss, se)
+            && (ss != fs || se != fe)
+        {
+            return None;
         }
     }
 
@@ -155,11 +155,11 @@ pub fn score(file: &ReleaseInfo, cand: &Candidate) -> Option<(f32, Vec<&'static 
     let mut tags = Vec::new();
 
     let cand_group = sub.group.clone().or(sub_file.group);
-    if let (Some(fg), Some(cg)) = (&file.group, &cand_group) {
-        if fg == cg {
-            s += 50.0;
-            tags.push("同发布组");
-        }
+    if let (Some(fg), Some(cg)) = (&file.group, &cand_group)
+        && fg == cg
+    {
+        s += 50.0;
+        tags.push("同发布组");
     }
     let cand_source = sub.source.clone().or(sub_file.source);
     if let (Some(fs), Some(cs)) = (&file.source, &cand_source) {
@@ -172,10 +172,10 @@ pub fn score(file: &ReleaseInfo, cand: &Candidate) -> Option<(f32, Vec<&'static 
         }
     }
     let cand_res = sub.resolution.clone().or(sub_file.resolution);
-    if let (Some(fr), Some(cr)) = (&file.resolution, &cand_res) {
-        if fr == cr {
-            s += 8.0;
-        }
+    if let (Some(fr), Some(cr)) = (&file.resolution, &cand_res)
+        && fr == cr
+    {
+        s += 8.0;
     }
     if file.season.is_some() && sub.season == file.season && sub.episode == file.episode {
         s += 10.0;
