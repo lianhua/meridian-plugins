@@ -220,6 +220,22 @@ pub fn encode_query(q: &str) -> String {
     out
 }
 
+/// Encode a value the way api.opensubtitles.com canonicalizes it.
+/// The API 301-redirects any non-canonical URL (params unsorted, values
+/// not lowercased, spaces as %20), and the host HTTP client does not
+/// follow redirects, so requests must be canonical from the start.
+pub fn encode_canonical(v: &str) -> String {
+    let mut out = String::new();
+    for b in v.to_lowercase().bytes() {
+        match b {
+            b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => out.push(b as char),
+            b' ' => out.push('+'),
+            _ => out.push_str(&format!("%{b:02x}")),
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -277,6 +293,13 @@ mod tests {
         let file = parse_release("Show.S01E05.1080p.WEB-DL.mkv");
         assert!(score(&file, &cand("Show.S01E06.1080p.WEB-DL", 100)).is_none());
         assert!(score(&file, &cand("Show.S01E05.1080p.WEB-DL", 100)).is_some());
+    }
+
+    #[test]
+    fn canonical_encoding_matches_opensubtitles() {
+        assert_eq!(encode_canonical("Dune Part Two"), "dune+part+two");
+        assert_eq!(encode_canonical("zh-CN"), "zh-cn");
+        assert_eq!(encode_canonical("沙丘"), "%e6%b2%99%e4%b8%98");
     }
 
     #[test]

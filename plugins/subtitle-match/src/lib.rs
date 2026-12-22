@@ -43,7 +43,17 @@ mod guest {
         Ok(res.body)
     }
 
-    const UA: &str = "MeridianSubtitleMatch v0.2.0";
+    const UA: &str = "MeridianSubtitleMatch v0.2.1";
+
+    fn api_error(context: &str, status: u16) -> PluginError {
+        let hint = match status {
+            401 | 403 => "API Key 无效或未填对",
+            301 | 302 | 307 | 308 => "接口地址被重定向（插件问题，不是 Key 的问题）",
+            429 => "请求太频繁或今日额度用完，稍后再试",
+            _ => "OpenSubtitles 服务异常，稍后再试",
+        };
+        fail(&format!("{context}返回 HTTP {status}（{hint}）"))
+    }
 
     fn secret(name: &str) -> Option<String> {
         host_secrets::get_secret(name)
@@ -93,23 +103,34 @@ mod guest {
         episode: Option<u32>,
         lang: &str,
     ) -> Result<Vec<Candidate>, PluginError> {
-        let api_lang = if lang == "zht" { "zh-TW" } else { "zh-CN" };
-        let mut url = format!(
-            "https://api.opensubtitles.com/api/v1/subtitles?query={}&languages={}&order_by=download_count&order_direction=desc",
-            matching::encode_query(query),
-            api_lang
-        );
+        let api_lang = if lang == "zht" { "zh-tw" } else { "zh-cn" };
+        // api.opensubtitles.com 301-redirects non-canonical URLs (params
+        // must be sorted alphabetically, values lowercased, spaces as +)
+        // and the host HTTP client does not follow redirects.
+        let mut params: Vec<(String, String)> = vec![
+            ("languages".into(), api_lang.into()),
+            ("order_by".into(), "download_count".into()),
+            ("order_direction".into(), "desc".into()),
+            ("query".into(), matching::encode_canonical(query)),
+        ];
         if let Some(y) = year {
-            url += &format!("&year={y}");
+            params.push(("year".into(), y.to_string()));
         }
         if let (Some(sn), Some(ep)) = (season, episode) {
-            url += &format!("&season_number={sn}&episode_number={ep}&type=episode");
+            params.push(("episode_number".into(), ep.to_string()));
+            params.push(("season_number".into(), sn.to_string()));
+            params.push(("type".into(), "episode".into()));
         }
+        params.sort();
+        let qs = params
+            .iter()
+            .map(|(k, v)| format!("{k}={v}"))
+            .collect::<Vec<_>>()
+            .join("&");
+        let url = format!("https://api.opensubtitles.com/api/v1/subtitles?{qs}");
         let (status, body) = request("GET", &url, api_headers(api_key, None), None)?;
         if status != 200 {
-            return Err(fail(&format!(
-                "OpenSubtitles 新接口返回 HTTP {status}（检查 API Key 是否填对）"
-            )));
+            return Err(api_error("OpenSubtitles 新接口", status));
         }
         let root: Value = serde_json::from_slice(&body).unwrap_or_default();
         let rows = root
@@ -327,9 +348,7 @@ mod guest {
                             Some(payload.to_string().into_bytes()),
                         )?;
                         if status != 200 {
-                            return Err(fail(&format!(
-                                "OpenSubtitles 登录失败 HTTP {status}（检查用户名密码）"
-                            )));
+                            return Err(api_error("OpenSubtitles 登录", status));
                         }
                         let root: Value = serde_json::from_slice(&body).unwrap_or_default();
                         root.get("token").and_then(Value::as_str).map(str::to_owned)
@@ -345,9 +364,7 @@ mod guest {
                     Some(payload.to_string().into_bytes()),
                 )?;
                 if status != 200 {
-                    return Err(fail(&format!(
-                        "OpenSubtitles 下载请求失败 HTTP {status}（可能今日下载额度用完：无登录 5 次/天，免费账号 20 次/天）"
-                    )));
+                    return Err(api_error("OpenSubtitles 下载请求", status));
                 }
                 let root: Value = serde_json::from_slice(&body).unwrap_or_default();
                 root.get("link")
