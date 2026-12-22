@@ -33,6 +33,31 @@
     },
     {
       "api_version": "1.0",
+      "author": "lianhua",
+      "capabilities": [
+        "browse"
+      ],
+      "description": "在发现页看国产动画高分榜与近年新作，数据来自 Bangumi，不需要账号。",
+      "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/guoman-picks",
+      "id": "io.github.lianhua.guoman-picks",
+      "license": "MIT",
+      "min_meridian_version": "0.1.7",
+      "name": "国漫推荐",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.guoman-picks-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "api.bgm.tv"
+        ],
+        "library": [],
+        "secrets": []
+      },
+      "sha256": "a1bab210c29817863f21fc56816dbb03a01ae3f8a56ef3ada6b9a6d92f58efcb",
+      "size": 60827,
+      "version": "0.1.0"
+    },
+    {
+      "api_version": "1.0",
       "author": "Your Name",
       "capabilities": [
         "task"
