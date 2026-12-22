@@ -1,0 +1,1 @@
+{"schema_version":"1.0","sections":[{"fields":[{"default":40,"key":"max_items","label":"每个榜单最多显示","max":100,"min":1,"type":"number_input"},{"default":200,"key":"min_votes","label":"最少评分人数（过滤冷门刷分）","max":10000,"min":0,"type":"number_input"}],"title":"设置"}]}

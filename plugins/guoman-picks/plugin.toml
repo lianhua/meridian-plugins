@@ -1,0 +1,23 @@
+[plugin]
+id = "io.github.lianhua.guoman-picks"
+name = "国漫推荐"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["browse"]
+allow_clone = false
+min_meridian_version = "0.1.7"
+description = "在发现页看国产动画高分榜与近年新作，数据来自 Bangumi，不需要账号。"
+author = "lianhua"
+license = "MIT"
+homepage = "https://github.com/lianhua/meridian-plugins/tree/main/plugins/guoman-picks"
+
+[permissions]
+http_domains = ["api.bgm.tv"]
+config_domains = []
+events = []
+secrets = []
+
+[ui]
+schema = "ui/schema.json"
