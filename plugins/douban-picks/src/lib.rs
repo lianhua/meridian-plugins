@@ -66,7 +66,8 @@ mod guest {
             if res.status != 200 {
                 return Err(fail("豆瓣暂未返回榜单"));
             }
-            let items = picks::items(&res.body, limit).map_err(|_| fail("无法读取豆瓣榜单数据"))?;
+            let items = picks::items(&res.body, limit, cat.kind)
+                .map_err(|_| fail("无法读取豆瓣榜单数据"))?;
             Ok(BrowsePage {
                 items_json: serde_json::to_string(&items).map_err(|_| fail("无法展示豆瓣榜单"))?,
                 next_cursor: None,

@@ -9,23 +9,117 @@ pub struct Category {
     pub id: &'static str,
     pub name: &'static str,
     pub collection: &'static str,
+    pub kind: &'static str,
 }
 
 pub const CATEGORIES: &[Category] = &[
     Category {
-        id: "weekly",
-        name: "一周口碑",
-        collection: "movie_weekly_best",
+        id: "hot",
+        name: "实时热门电影",
+        collection: "movie_real_time_hotest",
+        kind: "movie",
     },
     Category {
-        id: "hot",
-        name: "实时热门",
-        collection: "movie_real_time_hotest",
+        id: "hot-tv",
+        name: "实时热剧",
+        collection: "tv_real_time_hotest",
+        kind: "tv",
+    },
+    Category {
+        id: "recent-tv",
+        name: "近期热剧",
+        collection: "tv_hot",
+        kind: "tv",
+    },
+    Category {
+        id: "domestic",
+        name: "国产新剧",
+        collection: "tv_domestic",
+        kind: "tv",
+    },
+    Category {
+        id: "american",
+        name: "美剧",
+        collection: "tv_american",
+        kind: "tv",
+    },
+    Category {
+        id: "korean",
+        name: "韩剧",
+        collection: "tv_korean",
+        kind: "tv",
+    },
+    Category {
+        id: "japanese",
+        name: "日剧",
+        collection: "tv_japanese",
+        kind: "tv",
+    },
+    Category {
+        id: "animation",
+        name: "动漫",
+        collection: "tv_animation",
+        kind: "anime",
+    },
+    Category {
+        id: "variety",
+        name: "综艺",
+        collection: "tv_variety_show",
+        kind: "tv",
+    },
+    Category {
+        id: "showing",
+        name: "院线热映",
+        collection: "movie_showing",
+        kind: "movie",
+    },
+    Category {
+        id: "hot-movies",
+        name: "热门电影",
+        collection: "movie_hot",
+        kind: "movie",
+    },
+    Category {
+        id: "weekly",
+        name: "一周口碑电影",
+        collection: "movie_weekly_best",
+        kind: "movie",
+    },
+    Category {
+        id: "tv-chinese-weekly",
+        name: "华语口碑剧集",
+        collection: "tv_chinese_best_weekly",
+        kind: "tv",
+    },
+    Category {
+        id: "tv-global-weekly",
+        name: "全球口碑剧集",
+        collection: "tv_global_best_weekly",
+        kind: "tv",
+    },
+    Category {
+        id: "show-chinese-weekly",
+        name: "国内口碑综艺",
+        collection: "show_chinese_best_weekly",
+        kind: "tv",
+    },
+    Category {
+        id: "show-global-weekly",
+        name: "国外口碑综艺",
+        collection: "show_global_best_weekly",
+        kind: "tv",
+    },
+    Category {
+        id: "documentary",
+        name: "纪录片",
+        collection: "tv_documentary",
+        kind: "tv",
     },
     Category {
         id: "top250",
         name: "豆瓣 Top250",
         collection: "movie_top250",
+        kind: "movie",
     },
 ];
 
@@ -191,7 +285,24 @@ struct Pic {
     normal: Option<String>,
 }
 
-pub fn items(body: &[u8], limit: usize) -> serde_json::Result<Vec<Value>> {
+/// 豆瓣图片防盗链：img2/img3/img9 无 Referer 回 418、带外站 Referer 回 403，
+/// 只有 img1 无 Referer 能直连。改走 Automattic Photon 图片代理抓 img1，
+/// 宿主带什么 Referer 都能显示（实测 200）。非豆瓣图原样返回。
+pub fn poster_url(url: &str) -> String {
+    for host in [
+        "img1.doubanio.com",
+        "img2.doubanio.com",
+        "img3.doubanio.com",
+        "img9.doubanio.com",
+    ] {
+        if let Some(rest) = url.strip_prefix(&format!("https://{host}")) {
+            return format!("https://i1.wp.com/img1.doubanio.com{rest}?ssl=1");
+        }
+    }
+    url.to_string()
+}
+
+pub fn items(body: &[u8], limit: usize, kind: &str) -> serde_json::Result<Vec<Value>> {
     let result: Collection = serde_json::from_slice(body)?;
     let mut seen = HashSet::new();
     let rows: Vec<Value> = result
@@ -245,11 +356,11 @@ pub fn items(body: &[u8], limit: usize) -> serde_json::Result<Vec<Value>> {
             }
             Some(json!({
                 "title": title,
-                "media_kind": "movie",
+                "media_kind": kind,
                 "release_year": year,
                 "vote_average": score,
                 "douban_id": it.id,
-                "poster_url": it.pic.and_then(|p| p.large.or(p.normal)).or(it.cover_url),
+                "poster_url": it.pic.and_then(|p| p.large.or(p.normal)).or(it.cover_url).map(|u| poster_url(&u)),
                 "external_url": format!("https://movie.douban.com/subject/{}/", it.id),
                 "overview": overview,
             }))
@@ -280,7 +391,7 @@ mod tests {
         let fixture = r#"{"subject_collection_items":[
             {"id":"1292052","title":"肖申克的救赎","rank":1,
              "rating":{"value":9.7,"count":3375193},
-             "pic":{"large":"https://img.example/p1.webp"},
+             "pic":{"large":"https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1.webp"},
              "card_subtitle":"1994 / 美国 / 剧情 犯罪 / 弗兰克·德拉邦特 / 蒂姆·罗宾斯",
              "description":"希望让人自由。"},
             {"id":"1291546","title":"霸王别姬","rank":2,
@@ -291,12 +402,15 @@ mod tests {
             {"id":"","title":"无 id"}
         ]}"#
         .as_bytes();
-        let rows = items(fixture, 40).unwrap();
+        let rows = items(fixture, 40, "movie").unwrap();
         assert_eq!(rows.len(), 2);
         assert_eq!(rows[0]["title"], "肖申克的救赎");
         assert_eq!(rows[0]["release_year"], 1994);
         assert_eq!(rows[0]["vote_average"], 9.7);
-        assert_eq!(rows[0]["poster_url"], "https://img.example/p1.webp");
+        assert_eq!(
+            rows[0]["poster_url"],
+            "https://i1.wp.com/img1.doubanio.com/view/photo/m_ratio_poster/public/p1.webp?ssl=1"
+        );
         assert_eq!(rows[1]["poster_url"], "https://img.example/p2.webp");
         assert!(
             rows[0]["overview"]
@@ -304,7 +418,7 @@ mod tests {
                 .unwrap()
                 .contains("豆瓣第 1 名")
         );
-        assert_eq!(items(fixture, 1).unwrap().len(), 1);
+        assert_eq!(items(fixture, 1, "movie").unwrap().len(), 1);
     }
 
     #[test]
@@ -315,5 +429,8 @@ mod tests {
             "movie_real_time_hotest"
         );
         assert!(category("nope").is_none());
+        assert_eq!(category("domestic").unwrap().kind, "tv");
+        assert_eq!(category("animation").unwrap().collection, "tv_animation");
+        assert_eq!(CATEGORIES.len(), 18);
     }
 }
