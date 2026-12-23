@@ -66,13 +66,48 @@ mod guest {
             if res.status != 200 {
                 return Err(fail("豆瓣暂未返回榜单"));
             }
-            let items = picks::items(&res.body, limit, cat.kind)
+            let mut items = picks::items(&res.body, limit, cat.kind)
                 .map_err(|_| fail("无法读取豆瓣榜单数据"))?;
+            embed_posters(&mut items);
             Ok(BrowsePage {
                 items_json: serde_json::to_string(&items).map_err(|_| fail("无法展示豆瓣榜单"))?,
                 next_cursor: None,
             })
         }
     }
+    /// 豆瓣图防盗链、宿主加载 poster_url 带不了 App UA，所以插件自己
+    /// 带 App UA 抓小图内嵌 data URI。每次调用预算 16 个 HTTP 请求，
+    /// 榜单已用 1 个，这里最多再抓 14 张（留 1 个余量），按榜单顺序
+    /// 抓，失败的保留 Photon 代理图并继续试下一张。抓完删内部字段。
+    fn embed_posters(items: &mut [Value]) {
+        let mut attempts = 0usize;
+        for item in items.iter_mut() {
+            let src = item
+                .as_object_mut()
+                .and_then(|o| o.remove("_poster_src"))
+                .and_then(|v| v.as_str().map(str::to_string));
+            let Some(src) = src else { continue };
+            if attempts >= 14 {
+                continue;
+            }
+            attempts += 1;
+            let Ok(res) = host_http::send(&HttpRequest {
+                method: "GET".into(),
+                url: src,
+                headers: vec![("User-Agent".into(), picks::USER_AGENT.into())],
+                body: None,
+                timeout_ms: Some(2_500),
+            }) else {
+                continue;
+            };
+            if res.status == 200
+                && let Some(uri) = picks::data_uri(&res.body)
+                && let Some(obj) = item.as_object_mut()
+            {
+                obj.insert("poster_url".into(), Value::String(uri));
+            }
+        }
+    }
+
     export!(DoubanPicks);
 }

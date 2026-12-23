@@ -1,20 +1,20 @@
 [plugin]
 id = "io.github.lianhua.douban-picks"
 name = "豆瓣推荐"
-version = "0.1.1"
+version = "0.1.2"
 api_version = "1.0"
 runtime = "wasm"
 entry = "plugin.wasm"
 capabilities = ["browse"]
 allow_clone = false
 min_meridian_version = "0.1.7"
-description = "在发现页看豆瓣一周口碑、实时热门与 Top250 电影榜，数据来自豆瓣，不需要账号。"
+description = "在发现页看豆瓣电影与剧集榜单（实时热门、口碑榜、Top250 等），数据来自豆瓣，不需要账号。"
 author = "lianhua"
 license = "MIT"
 homepage = "https://github.com/lianhua/meridian-plugins/tree/main/plugins/douban-picks"
 
 [permissions]
-http_domains = ["frodo.douban.com"]
+http_domains = ["frodo.douban.com", "img1.doubanio.com", "img2.doubanio.com", "img3.doubanio.com", "img9.doubanio.com"]
 config_domains = []
 events = []
 secrets = []

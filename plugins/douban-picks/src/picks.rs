@@ -285,9 +285,12 @@ struct Pic {
     normal: Option<String>,
 }
 
-/// 豆瓣图片防盗链：img2/img3/img9 无 Referer 回 418、带外站 Referer 回 403，
-/// 只有 img1 无 Referer 能直连。改走 Automattic Photon 图片代理抓 img1，
-/// 宿主带什么 Referer 都能显示（实测 200）。非豆瓣图原样返回。
+/// 豆瓣图片防盗链：img1/img2/img3/img9 无 Referer 或带外站 Referer 都被拦，
+/// 带豆瓣 App UA 则 200。宿主加载 poster_url 时带不了 UA，所以分两路：
+/// 前若干张由插件自己带 App UA 抓小图内嵌 data URI（见 lib.rs，受每次
+/// 调用 16 个 HTTP 请求预算限制），其余改走 Automattic Photon 代理抓 img1
+/// （实测约一半能出图，img1 上没有的文件 Photon 也抓不到；注意 i1 子域
+/// 实测回 400，要用 i0）。非豆瓣图原样返回。
 pub fn poster_url(url: &str) -> String {
     for host in [
         "img1.doubanio.com",
@@ -296,10 +299,46 @@ pub fn poster_url(url: &str) -> String {
         "img9.doubanio.com",
     ] {
         if let Some(rest) = url.strip_prefix(&format!("https://{host}")) {
-            return format!("https://i1.wp.com/img1.doubanio.com{rest}?ssl=1");
+            return format!("https://i0.wp.com/img1.doubanio.com{rest}?ssl=1");
         }
     }
     url.to_string()
+}
+
+const DOUBAN_IMG_HOSTS: [&str; 4] = [
+    "img1.doubanio.com",
+    "img2.doubanio.com",
+    "img3.doubanio.com",
+    "img9.doubanio.com",
+];
+
+/// 供插件带 App UA 自抓的小图地址：豆瓣图换 s_ratio 小图
+/// （实测 Top250 前 40 张 6–44 KB，m_ratio 为 17–146 KB），
+/// 非豆瓣图返回 None（不内嵌，走 poster_url 原样）。
+pub fn small_poster_url(url: &str) -> Option<String> {
+    let host = url.strip_prefix("https://")?.split('/').next()?;
+    if !DOUBAN_IMG_HOSTS.contains(&host) {
+        return None;
+    }
+    Some(url.replacen("m_ratio_poster", "s_ratio_poster", 1))
+}
+
+/// 把抓到的海报字节做成 data URI。只认 WebP/JPEG/PNG 魔数，
+/// 超过 160 KB 不内嵌（防 items_json 膨胀），返回 None 走代理图。
+pub fn data_uri(body: &[u8]) -> Option<String> {
+    if body.is_empty() || body.len() > 160_000 {
+        return None;
+    }
+    let mime = if body.len() > 12 && &body[0..4] == b"RIFF" && &body[8..12] == b"WEBP" {
+        "image/webp"
+    } else if body.starts_with(&[0xFF, 0xD8, 0xFF]) {
+        "image/jpeg"
+    } else if body.starts_with(&[0x89, b'P', b'N', b'G']) {
+        "image/png"
+    } else {
+        return None;
+    };
+    Some(format!("data:{mime};base64,{}", base64_encode(body)))
 }
 
 pub fn items(body: &[u8], limit: usize, kind: &str) -> serde_json::Result<Vec<Value>> {
@@ -354,13 +393,16 @@ pub fn items(body: &[u8], limit: usize, kind: &str) -> serde_json::Result<Vec<Va
                 }
                 overview.push_str(desc);
             }
+            let pic_url = it.pic.and_then(|p| p.large.or(p.normal)).or(it.cover_url);
             Some(json!({
                 "title": title,
                 "media_kind": kind,
                 "release_year": year,
                 "vote_average": score,
                 "douban_id": it.id,
-                "poster_url": it.pic.and_then(|p| p.large.or(p.normal)).or(it.cover_url).map(|u| poster_url(&u)),
+                "poster_url": pic_url.as_deref().map(poster_url),
+                // 内部字段：lib.rs 抓图内嵌后会删掉，不给宿主。
+                "_poster_src": pic_url.as_deref().and_then(small_poster_url),
                 "external_url": format!("https://movie.douban.com/subject/{}/", it.id),
                 "overview": overview,
             }))
@@ -409,7 +451,7 @@ mod tests {
         assert_eq!(rows[0]["vote_average"], 9.7);
         assert_eq!(
             rows[0]["poster_url"],
-            "https://i1.wp.com/img1.doubanio.com/view/photo/m_ratio_poster/public/p1.webp?ssl=1"
+            "https://i0.wp.com/img1.doubanio.com/view/photo/m_ratio_poster/public/p1.webp?ssl=1"
         );
         assert_eq!(rows[1]["poster_url"], "https://img.example/p2.webp");
         assert!(
@@ -419,6 +461,26 @@ mod tests {
                 .contains("豆瓣第 1 名")
         );
         assert_eq!(items(fixture, 1, "movie").unwrap().len(), 1);
+    }
+
+    #[test]
+    fn small_poster_and_data_uri() {
+        assert_eq!(
+            small_poster_url("https://img9.doubanio.com/view/photo/m_ratio_poster/public/p1.webp")
+                .unwrap(),
+            "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p1.webp"
+        );
+        assert!(small_poster_url("https://img.example/p1.webp").is_none());
+        let webp = b"RIFF\x10\x00\x00\x00WEBPVP8 ";
+        assert_eq!(
+            data_uri(webp).unwrap(),
+            format!("data:image/webp;base64,{}", base64_encode(webp))
+        );
+        assert!(data_uri(b"<html>403</html>").is_none());
+        assert!(data_uri(&vec![0xFF, 0xD8, 0xFF]).is_some());
+        let mut big = b"RIFF\x10\x00\x00\x00WEBP".to_vec();
+        big.resize(160_001, 0);
+        assert!(data_uri(&big).is_none());
     }
 
     #[test]
