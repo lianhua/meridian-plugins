@@ -5,6 +5,31 @@
       "api_version": "1.0",
       "author": "lianhua",
       "capabilities": [
+        "browse"
+      ],
+      "description": "在发现页看豆瓣一周口碑、实时热门与 Top250 电影榜，数据来自豆瓣，不需要账号。",
+      "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/douban-picks",
+      "id": "io.github.lianhua.douban-picks",
+      "license": "MIT",
+      "min_meridian_version": "0.1.7",
+      "name": "豆瓣推荐",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.douban-picks-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "frodo.douban.com"
+        ],
+        "library": [],
+        "secrets": []
+      },
+      "sha256": "5cc8248c586fcb5461324611fb86752c34d3689c20b2262009413f985d2c7237",
+      "size": 60575,
+      "version": "0.1.0"
+    },
+    {
+      "api_version": "1.0",
+      "author": "lianhua",
+      "capabilities": [
         "task"
       ],
       "description": "115 积分签到 + 夸克领空间签到，每天在设定时段内随机时刻执行",
