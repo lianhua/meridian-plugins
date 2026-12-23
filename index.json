@@ -7,24 +7,28 @@
       "capabilities": [
         "browse"
       ],
-      "description": "在发现页看豆瓣一周口碑、实时热门与 Top250 电影榜，数据来自豆瓣，不需要账号。",
+      "description": "在发现页看豆瓣电影与剧集榜单（实时热门、口碑榜、Top250 等），数据来自豆瓣，不需要账号。",
       "homepage": "https://github.com/lianhua/meridian-plugins/tree/main/plugins/douban-picks",
       "id": "io.github.lianhua.douban-picks",
       "license": "MIT",
       "min_meridian_version": "0.1.7",
       "name": "豆瓣推荐",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.douban-picks-0.1.1.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.douban-picks-0.1.2.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
-          "frodo.douban.com"
+          "frodo.douban.com",
+          "img1.doubanio.com",
+          "img2.doubanio.com",
+          "img3.doubanio.com",
+          "img9.doubanio.com"
         ],
         "library": [],
         "secrets": []
       },
-      "sha256": "7b9fc23313993b797163db61f0228b8a8232be64288ee464ab6da31773904e99",
-      "size": 61756,
-      "version": "0.1.1"
+      "sha256": "92d0721b4a3590351dd6ea0e5c59270186b3ee3874601998c0242525e9c95356",
+      "size": 66559,
+      "version": "0.1.2"
     },
     {
       "api_version": "1.0",
