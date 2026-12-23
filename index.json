@@ -13,7 +13,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.7",
       "name": "豆瓣推荐",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.douban-picks-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/io.github.lianhua.douban-picks-0.1.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -22,9 +22,9 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "5cc8248c586fcb5461324611fb86752c34d3689c20b2262009413f985d2c7237",
-      "size": 60575,
-      "version": "0.1.0"
+      "sha256": "7b9fc23313993b797163db61f0228b8a8232be64288ee464ab6da31773904e99",
+      "size": 61756,
+      "version": "0.1.1"
     },
     {
       "api_version": "1.0",
