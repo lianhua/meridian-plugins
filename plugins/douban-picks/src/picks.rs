@@ -139,10 +139,14 @@ pub fn sign(path: &str, ts: u64) -> String {
     base64_encode(&hmac_sha1(HMAC_SECRET, msg.as_bytes()))
 }
 
-pub fn request_url(cat: &Category, count: usize, ts: u64) -> String {
+/// 单次调用最多 16 个 HTTP 请求：榜单 1 个，海报最多 14 个，留 1 个余量。
+/// 前端支持 `next_cursor` 翻页，因此按 14 条一页返回，保证本页每张图都能内嵌。
+pub const PAGE_SIZE: usize = 14;
+
+pub fn request_url(cat: &Category, start: usize, count: usize, ts: u64) -> String {
     let path = format!("/api/v2/subject_collection/{}/items", cat.collection);
     format!(
-        "https://frodo.douban.com{path}?apiKey={API_KEY}&_ts={ts}&_sig={}&start=0&count={count}",
+        "https://frodo.douban.com{path}?apiKey={API_KEY}&_ts={ts}&_sig={}&start={start}&count={count}",
         percent_encode(&sign(&path, ts))
     )
 }
@@ -285,23 +289,11 @@ struct Pic {
     normal: Option<String>,
 }
 
-/// 豆瓣图片防盗链：img1/img2/img3/img9 无 Referer 或带外站 Referer 都被拦，
-/// 带豆瓣 App UA 则 200。宿主加载 poster_url 时带不了 UA，所以分两路：
-/// 前若干张由插件自己带 App UA 抓小图内嵌 data URI（见 lib.rs，受每次
-/// 调用 16 个 HTTP 请求预算限制），其余改走 Automattic Photon 代理抓 img1
-/// （实测约一半能出图，img1 上没有的文件 Photon 也抓不到；注意 i1 子域
-/// 实测回 400，要用 i0）。非豆瓣图原样返回。
+/// 豆瓣图片防盗链：img2/img3/img9 无 Referer 或带外站 Referer 会返回 418/403。
+/// 公开图片代理（Photon / wsrv.nl）回源同样被豆瓣拦，所以不再走代理：
+/// 由插件带 App UA 抓小图内嵌 data URI（见 lib.rs），失败时保留原始豆瓣地址
+/// （img1 上的图浏览器可直连）。非豆瓣图原样返回。
 pub fn poster_url(url: &str) -> String {
-    for host in [
-        "img1.doubanio.com",
-        "img2.doubanio.com",
-        "img3.doubanio.com",
-        "img9.doubanio.com",
-    ] {
-        if let Some(rest) = url.strip_prefix(&format!("https://{host}")) {
-            return format!("https://i0.wp.com/img1.doubanio.com{rest}?ssl=1");
-        }
-    }
     url.to_string()
 }
 
@@ -423,9 +415,9 @@ mod tests {
             sign("/api/v2/subject_collection/movie_top250/items", 1766480000),
             "Z8+a3c8CKPZ5BV6dPR9OB+DEaRo="
         );
-        let url = request_url(category("top250").unwrap(), 40, 1766480000);
+        let url = request_url(category("top250").unwrap(), 14, 14, 1766480000);
         assert!(url.contains("_sig=Z8%2Ba3c8CKPZ5BV6dPR9OB%2BDEaRo%3D"));
-        assert!(url.contains("count=40"));
+        assert!(url.contains("start=14&count=14"));
     }
 
     #[test]
@@ -451,7 +443,7 @@ mod tests {
         assert_eq!(rows[0]["vote_average"], 9.7);
         assert_eq!(
             rows[0]["poster_url"],
-            "https://i0.wp.com/img1.doubanio.com/view/photo/m_ratio_poster/public/p1.webp?ssl=1"
+            "https://img3.doubanio.com/view/photo/m_ratio_poster/public/p1.webp"
         );
         assert_eq!(rows[1]["poster_url"], "https://img.example/p2.webp");
         assert!(

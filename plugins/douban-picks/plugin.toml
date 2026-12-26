@@ -1,13 +1,13 @@
 [plugin]
 id = "io.github.lianhua.douban-picks"
 name = "豆瓣推荐"
-version = "0.1.2"
+version = "0.1.3"
 api_version = "1.0"
 runtime = "wasm"
 entry = "plugin.wasm"
 capabilities = ["browse"]
 allow_clone = false
-min_meridian_version = "0.1.7"
+min_meridian_version = "0.7.15"
 description = "在发现页看豆瓣电影与剧集榜单（实时热门、口碑榜、Top250 等），数据来自豆瓣，不需要账号。"
 author = "lianhua"
 license = "MIT"
