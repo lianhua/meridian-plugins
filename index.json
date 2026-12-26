@@ -26,8 +26,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "5648ffd2cbdedf4422cd4580d7ae0302d580b33c47e5703cd663b87f83069068",
-      "size": 67160,
+      "sha256": "d5e06de7ff8a3a4ea24caea7b57c843aeffbacda456e6b1d28218fe4ffcf111b",
+      "size": 67154,
       "version": "0.1.3"
     },
     {
@@ -56,8 +56,8 @@
           "quark_params"
         ]
       },
-      "sha256": "c77979c5325e6ce1c4b1ef9f4d542148e63c0213c3bf267ed91679005db7d59c",
-      "size": 70198,
+      "sha256": "f859c1ae2561e534be33a531a70158d6af754d6b636148ef40bf0e257afcc239",
+      "size": 70179,
       "version": "0.1.1"
     },
     {
@@ -81,8 +81,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "44b1f7ec6a38b892b59333f919499be054ac584a1b0a8493c429c262d7688dbb",
-      "size": 60690,
+      "sha256": "9eda3fc8f829166de67d578f6458e938397bbd907cd26aa698f2fff199143412",
+      "size": 60680,
       "version": "0.1.1"
     },
     {
@@ -110,8 +110,8 @@
           "api_key"
         ]
       },
-      "sha256": "7180f642f058ff9417603620965cd1af2b2e7aaf67a777776445217aa91ef193",
-      "size": 32296,
+      "sha256": "3430679133fca90e1a34bc58298612c626c5fec062ae0123932e5276298d11ac",
+      "size": 32262,
       "version": "0.1.0"
     },
     {
@@ -136,8 +136,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "af771103e86414eb9c504f129fba6a90d2c6cfc3680685c6473ab4743b1a5b5a",
-      "size": 66692,
+      "sha256": "4dc219af2fc8e3dfa8074cfd4b74d577746b962c23e30593c01c92a290d7b201",
+      "size": 66658,
       "version": "0.1.1"
     },
     {
@@ -164,8 +164,8 @@
           "client_secret"
         ]
       },
-      "sha256": "ed07c50af4771abf53d22aec73e4854b83af0f574749a924ccb431bea6648689",
-      "size": 49726,
+      "sha256": "6f139580d987a4bfdff13dd26e8ce8f8581e17ef37b4cb187ad189c14bd03b5f",
+      "size": 49705,
       "version": "0.1.0"
     },
     {
@@ -195,8 +195,8 @@
           "password"
         ]
       },
-      "sha256": "062f228ece7de2b438f817f2ef434ba55a6550f03f184b247a2a349ae4cf0426",
-      "size": 115421,
+      "sha256": "8f63bd6aa53b25edb16b8be5afad583cf208458268236d228375444e4439bf5c",
+      "size": 115399,
       "version": "0.2.1"
     }
   ],
