@@ -271,6 +271,7 @@ struct Item {
     rating: Option<Rating>,
     pic: Option<Pic>,
     cover_url: Option<String>,
+    cover: Option<Cover>,
     card_subtitle: Option<String>,
     description: Option<String>,
     rank: Option<u64>,
@@ -287,6 +288,12 @@ struct Rating {
 struct Pic {
     large: Option<String>,
     normal: Option<String>,
+}
+
+/// 院线热映 / 热门电影等榜单不给 pic 和 cover_url，海报在 cover.url 里。
+#[derive(Deserialize)]
+struct Cover {
+    url: Option<String>,
 }
 
 /// 豆瓣图片防盗链：img2/img3/img9 无 Referer 或带外站 Referer 会返回 418/403。
@@ -385,7 +392,11 @@ pub fn items(body: &[u8], limit: usize, kind: &str) -> serde_json::Result<Vec<Va
                 }
                 overview.push_str(desc);
             }
-            let pic_url = it.pic.and_then(|p| p.large.or(p.normal)).or(it.cover_url);
+            let pic_url = it
+                .pic
+                .and_then(|p| p.large.or(p.normal))
+                .or(it.cover_url)
+                .or_else(|| it.cover.and_then(|c| c.url));
             Some(json!({
                 "title": title,
                 "media_kind": kind,
@@ -453,6 +464,25 @@ mod tests {
                 .contains("豆瓣第 1 名")
         );
         assert_eq!(items(fixture, 1, "movie").unwrap().len(), 1);
+    }
+
+    #[test]
+    fn parses_cover_url_when_pic_missing() {
+        let fixture = r#"{"subject_collection_items":[
+            {"id":"36011202","title":"复仇者联盟5",
+             "cover":{"url":"https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936595686.webp"},
+             "card_subtitle":"2026 / 美国 / 动作 科幻"}]}"#
+            .as_bytes();
+        let rows = items(fixture, 40, "movie").unwrap();
+        assert_eq!(rows.len(), 1);
+        assert_eq!(
+            rows[0]["poster_url"],
+            "https://img9.doubanio.com/view/photo/m_ratio_poster/public/p2936595686.webp"
+        );
+        assert_eq!(
+            rows[0]["_poster_src"],
+            "https://img9.doubanio.com/view/photo/s_ratio_poster/public/p2936595686.webp"
+        );
     }
 
     #[test]
