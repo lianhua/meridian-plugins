@@ -228,10 +228,8 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 String::new()
             };
             let specs = field(item, &["specs"]).unwrap_or(&Value::Null);
-            let file_size = clean(
-                text(item, &["file_size"])
-                    .or_else(|| spec_text(specs, &["file_size"])),
-            );
+            let file_size =
+                clean(text(item, &["file_size"]).or_else(|| spec_text(specs, &["file_size"])));
             let season_span = clean(
                 text(item, &["season_span", "season"])
                     .or_else(|| spec_text(specs, &["season_span", "season"])),
@@ -246,9 +244,11 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 resolution: clean(text(item, &["resolution_display"]).or_else(|| {
                     text(item, &["resolution"]).or_else(|| spec_text(specs, &["resolution"]))
                 })),
-                source_display: clean(text(item, &["source_display"]).or_else(|| {
-                    text(item, &["source"]).or_else(|| spec_text(specs, &["source"]))
-                })),
+                source_display: clean(
+                    text(item, &["source_display"]).or_else(|| {
+                        text(item, &["source"]).or_else(|| spec_text(specs, &["source"]))
+                    }),
+                ),
                 subtitle_language: clean(
                     text(item, &["subtitle_language_display"])
                         .or_else(|| text(item, &["subtitle_language"]))
@@ -406,11 +406,9 @@ pub fn resource_score(resource: &Resource, season: Option<u32>, episode: Option<
     if let Some(bytes) = resource.file_size.as_deref().and_then(parse_size) {
         score += (bytes / (1024 * 1024 * 1024)).min(50) as i64;
     }
-    if resource
-        .badges
-        .iter()
-        .any(|b| contains_ignore_ascii_case(b, "杜比视界") || contains_ignore_ascii_case(b, "REMUX"))
-    {
+    if resource.badges.iter().any(|b| {
+        contains_ignore_ascii_case(b, "杜比视界") || contains_ignore_ascii_case(b, "REMUX")
+    }) {
         score += 5;
     }
     score
@@ -527,7 +525,16 @@ pub fn checkin_summary(data: &Value) -> String {
         let message = text(data, &["message"]).unwrap_or_else(|| "未知错误".into());
         return format!("签到失败：{code} {message}");
     }
-    let points = number(data, &["points_awarded", "points", "reward", "points_earned", "gain"]);
+    let points = number(
+        data,
+        &[
+            "points_awarded",
+            "points",
+            "reward",
+            "points_earned",
+            "gain",
+        ],
+    );
     let balance = number(data, &["balance", "total_points", "points_after"]);
     let days = number(data, &["my_total_days"]);
     let said = text(data, &["message"]).unwrap_or_else(|| "签到成功".to_owned());
@@ -609,7 +616,10 @@ mod tests {
         let items = parse_resources(&resources);
         assert_eq!(items.len(), 3);
         let found = candidate(&list[0], &items[0], 0).unwrap();
-        assert_eq!(found.title, "流浪地球 · S1 · 1-12 · 4K 高码率 · 4K · 夸克网盘");
+        assert_eq!(
+            found.title,
+            "流浪地球 · S1 · 1-12 · 4K 高码率 · 4K · 夸克网盘"
+        );
         assert_eq!(found.subtitle_tag.as_deref(), Some("zh_cn/internal"));
         assert_eq!(found.share_code, None);
         assert_eq!(found.size_bytes, Some(10 * 1024 * 1024 * 1024));
