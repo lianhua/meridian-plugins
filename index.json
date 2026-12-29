@@ -1,5 +1,5 @@
 {
-  "name": "Meridian 官方插件",
+  "name": "lianhua 的 Meridian 插件",
   "plugins": [
     {
       "api_version": "1.0",
@@ -13,7 +13,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.14",
       "name": "末日动漫",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.acgnx-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.acgnx-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -38,7 +38,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.14",
       "name": "ACG.RIP",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.acgrip-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.acgrip-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -63,7 +63,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.9",
       "name": "二次元全局主题",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.anime-theme-0.1.2.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.anime-theme-0.1.2.tar.gz",
       "permissions": {
         "config_domains": [
           "wallpaper_url",
@@ -99,7 +99,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.1.7",
       "name": "Bangumi 新番日历",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.bangumi-calendar-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.bangumi-calendar-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -124,7 +124,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.14",
       "name": "萌番组",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.bangumi-moe-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.bangumi-moe-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -149,7 +149,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.14",
       "name": "动漫花园",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.dmhy-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.dmhy-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -174,7 +174,7 @@
       "license": "GPL-3.0-only",
       "min_meridian_version": "0.1.0",
       "name": "动态封面",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.media-cover-0.2.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.media-cover-0.2.0.tar.gz",
       "permissions": {
         "config_domains": [
           "server_url"
@@ -204,7 +204,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.1.0",
       "name": "蜜柑计划搜索",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.mikan-0.2.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.mikan-0.2.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -230,7 +230,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.19",
       "name": "Nuvio 媒体徽章",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.nuvio-badges-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.nuvio-badges-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [
           "custom_pack_url",
@@ -266,7 +266,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.14",
       "name": "Nyaa",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.nyaa-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.nyaa-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -292,7 +292,7 @@
       "license": "MIT",
       "min_meridian_version": "0.7.11",
       "name": "OSM 共享池",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.osm-shared-pool-0.2.3.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.osm-shared-pool-0.2.3.tar.gz",
       "permissions": {
         "config_domains": [
           "center_url",
@@ -325,7 +325,7 @@
       "license": "MIT",
       "min_meridian_version": "0.7.0",
       "name": "夸克网盘",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.quark-drive-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.quark-drive-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -355,7 +355,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.0",
       "name": "RE0 临时通道",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.re0-relay-0.2.1.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.re0-relay-0.2.1.tar.gz",
       "permissions": {
         "config_domains": [
           "relay_url"
@@ -385,7 +385,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.0",
       "name": "SidHub 搜索（预览）",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/net.community.sidhub-search-0.1.0-preview.1.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/net.community.sidhub-search-0.1.0-preview.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -410,7 +410,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.7.19",
       "name": "流媒体榜单",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.streaming-charts-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.streaming-charts-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -439,7 +439,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.22",
       "name": "AI 字幕翻译",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.subtitle-translate-0.1.1.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.subtitle-translate-0.1.1.tar.gz",
       "permissions": {
         "config_domains": [
           "base_url"
@@ -466,7 +466,7 @@
       "license": "MIT OR Apache-2.0",
       "min_meridian_version": "0.1.0",
       "name": "Transmission 下载",
-      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/org.meridian.transmission-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.transmission-0.1.0.tar.gz",
       "permissions": {
         "config_domains": [
           "base_url"
