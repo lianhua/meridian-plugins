@@ -373,10 +373,10 @@ pub fn resource_score(resource: &Resource, season: Option<u32>, episode: Option<
                 score -= 60;
             }
         }
-        if let Some(kind) = resource.package_kind.as_deref() {
-            if kind == "single_episode" || kind == "multi_season" || kind == "season_pack" {
-                score += 10;
-            }
+        if let Some(kind) = resource.package_kind.as_deref()
+            && (kind == "single_episode" || kind == "multi_season" || kind == "season_pack")
+        {
+            score += 10;
         }
     }
     if let Some(want) = episode {
@@ -425,10 +425,10 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
     if let Some(range) = resource.episode_range.as_deref() {
         parts.push(clean_label(range));
     }
-    if let Some(label) = resource_label(resource) {
-        if !parts.iter().any(|p| contains_ignore_ascii_case(p, &label)) {
-            parts.push(label);
-        }
+    if let Some(label) = resource_label(resource)
+        && !parts.iter().any(|p| contains_ignore_ascii_case(p, &label))
+    {
+        parts.push(label);
     }
     for part in [
         resource.resolution.as_deref(),
