@@ -243,7 +243,7 @@ fn build(mut ranges: Vec<(u32, u32, u32)>) -> EpisodeInfo {
         merged.push((season, start, end));
     }
     let mut by_season: Vec<(u32, Vec<(u32, u32)>)> = Vec::new();
-    for (season, start, end) in merged {
+    for &(season, start, end) in &merged {
         if let Some(entry) = by_season.iter_mut().find(|(s, _)| *s == season) {
             entry.1.push((start, end));
         } else {
