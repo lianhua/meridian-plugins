@@ -22,8 +22,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "3b5687d2c9a29881e20f00f7a2195c2bfca3c176481fbc3133c81e3e85bf65e4",
-      "size": 167000,
+      "sha256": "2e42fa341eddafcfc8a4ea9ac262185f143b9032385071b167f1a261991ebfba",
+      "size": 166721,
       "version": "0.1.0"
     },
     {
@@ -47,8 +47,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "609affac447647db7a497b0dabf8105bf7be9eb02af8dead5cb0bbe22d915fcb",
-      "size": 151032,
+      "sha256": "a3ea4f54be2c133706ac09243a8da020b3962cf0d450ed5f104a223be5cea6ea",
+      "size": 150832,
       "version": "0.1.0"
     },
     {
@@ -108,7 +108,7 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "1c16732a8ec90ebf4793f038b7bb829350022f8f4883b2ef1b873da869bea0de",
+      "sha256": "b6d1e7de75f7c2816358205d742dfd72ee49fb3a8a8390461987e58e8ba21c88",
       "size": 64769,
       "version": "0.1.0"
     },
@@ -133,8 +133,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "b76a11a101888c50c954cd67937a295610446fc9171332c31845444357dd2564",
-      "size": 160616,
+      "sha256": "9a19d6137e494d3bbf8727fddd489c748b8c686e9cf4766d7d0d9ea49a41b02c",
+      "size": 160471,
       "version": "0.1.0"
     },
     {
@@ -158,8 +158,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "47a22b7f334493879dae0b687f19d1dad73b3a7628fbd8044b36670253038a42",
-      "size": 157369,
+      "sha256": "ee42c1d718ab28af478173082a8bdb1d22d0eb00cf64422a3201a7318c83b864",
+      "size": 157231,
       "version": "0.1.0"
     },
     {
@@ -188,8 +188,8 @@
           "server_api_key"
         ]
       },
-      "sha256": "3e0bd680c39aea6720cc57d0dfa94ceb37fd8f6c711c809084f46c9e1aebecec",
-      "size": 16289574,
+      "sha256": "7c9c2e02e8deb40228c4c43c17ea0f31d20a1f30c16f2e7ead139fdf53e26a59",
+      "size": 16289579,
       "version": "0.2.0"
     },
     {
@@ -214,8 +214,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "4fb062afc73c4b5c87a71de6bf137323bdae4f943fdffc655ad75dc20a830b4d",
-      "size": 151655,
+      "sha256": "824259a4e5d7116af2489f25c508db34b27c80e35d06e9e9916bccb7a3fd95ce",
+      "size": 151409,
       "version": "0.2.0"
     },
     {
@@ -250,7 +250,7 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "b7750aa7c4503e84c9f8541a0f74fc1b3d2e67e71cc8289f194a3794d9ccdac9",
+      "sha256": "33e2873a7e1c0e388d45999df9bf50aafdd3388f1a9a1b2a3e8e1a8c875d4376",
       "size": 92225,
       "version": "0.1.0"
     },
@@ -275,8 +275,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "45ac40528463e4e28f524d7f60ed1749f60997c595456c04e573fa366957cf76",
-      "size": 166043,
+      "sha256": "77762eda36690060837c8c88eeb531c2202104e3b2e57ef9acdfb9b38523f1e3",
+      "size": 165849,
       "version": "0.1.0"
     },
     {
@@ -309,8 +309,8 @@
           "sign_secret"
         ]
       },
-      "sha256": "590129294414589a80f32d1bb231be1ca1be7cb940f4a370392ef09269170c65",
-      "size": 321747,
+      "sha256": "d554fda58b2cd0dee472f54291a26119e41f62515890ce23a705ade3e1357989",
+      "size": 321740,
       "version": "0.2.3"
     },
     {
@@ -369,9 +369,34 @@
           "instance_secret"
         ]
       },
-      "sha256": "6317852592960ef47bececa9e6ad0d783272f2bbc9c59d3bab6d84fe5e5c4a4b",
-      "size": 108138,
+      "sha256": "85602fd43ff73546b5ebafb672a328c818b8f99842738e00ab61420a8ceb89c9",
+      "size": 108131,
       "version": "0.2.1"
+    },
+    {
+      "api_version": "1.0",
+      "author": "Community",
+      "capabilities": [
+        "search"
+      ],
+      "description": "在发现与订阅中接入 SidHub 搜索。仅解析公开搜索页直接提供的资源链接，站点兼容性待验证。",
+      "homepage": "https://sidhub.cc/",
+      "id": "net.community.sidhub-search",
+      "license": "MIT",
+      "min_meridian_version": "0.1.0",
+      "name": "SidHub 搜索（预览）",
+      "package_url": "https://github.com/Alumos/meridian-plugins/releases/download/packages/net.community.sidhub-search-0.1.0-preview.1.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "sidhub.cc"
+        ],
+        "library": [],
+        "secrets": []
+      },
+      "sha256": "71ee2388d13967183d0509595e5739d991355870b2c0525f192c3771725ba8c2",
+      "size": 307065,
+      "version": "0.1.0-preview.1"
     },
     {
       "api_version": "1.0",
@@ -398,8 +423,8 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "d4659d03bac4f87283c2602b6e3ef3deca0d392a2fe93a34c05ca4ebd52649ac",
-      "size": 69329,
+      "sha256": "ee2df6a33ef82480d2ca30fb449a35f83b43eedd60fe9de306eae789d4756c7b",
+      "size": 69336,
       "version": "0.1.0"
     },
     {
@@ -425,8 +450,8 @@
           "api_key"
         ]
       },
-      "sha256": "2338d6ca4b8c60f676b5241dc560eab1187fe21b9752803d9d5fd45dd83b9bb5",
-      "size": 178769,
+      "sha256": "9ac43a1468e0a19bd98904dd073ab62ca3fe02c1cd7a293ce7be32e64be1a28e",
+      "size": 178741,
       "version": "0.1.1"
     },
     {
@@ -452,8 +477,8 @@
           "password"
         ]
       },
-      "sha256": "05bcddea48e48a51bea88dca4baaee9ef3fd385e9d24181e1bd063c6d3bd38d7",
-      "size": 136573,
+      "sha256": "05bfc49d05578331ecdd0defb731edb58755c7fc5ea18ecece0a0c176aa1e8bb",
+      "size": 136453,
       "version": "0.1.0"
     }
   ],
