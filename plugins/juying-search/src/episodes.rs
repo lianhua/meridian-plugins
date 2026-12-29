@@ -99,7 +99,7 @@ pub fn from_resource(item: &Value, specs: &Value) -> EpisodeInfo {
     EpisodeInfo::unknown()
 }
 
-fn field_str<'a>(value: &'a Value, keys: &[&str]) -> Option<String> {
+fn field_str(value: &Value, keys: &[&str]) -> Option<String> {
     for key in keys {
         if let Some(s) = value.get(*key).and_then(Value::as_str) {
             let s = s.trim();
