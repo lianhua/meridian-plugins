@@ -189,9 +189,7 @@ fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
         ) && a <= b
         {
             out.push((season, a, b));
-            for i in m.start()..m.end() {
-                consumed[i] = true;
-            }
+            consumed[m.start()..m.end()].fill(true);
         }
     }
 
