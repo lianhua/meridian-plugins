@@ -123,10 +123,7 @@ mod guest {
             let mut resources = cached_resources(movie.id)?;
             if query.season.is_some() || query.episode.is_some() {
                 resources.retain(|r| {
-                    !matches!(
-                        r.episodes.covers(query.season, query.episode),
-                        Some(false)
-                    )
+                    !matches!(r.episodes.covers(query.season, query.episode), Some(false))
                 });
             }
             resources.sort_by_key(|r| {

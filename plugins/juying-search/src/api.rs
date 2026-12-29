@@ -259,7 +259,7 @@ fn coverage_text(item: &Value) -> Option<String> {
 
 /// Normalizes `s1e01-s1e15`, `S01E01~S01E15`, `1x01-1x15` and similar
 /// episode strings into a readable `S01 E01–E15` label.
-    fn normalize_episode_span(raw: &str) -> Option<String> {
+fn normalize_episode_span(raw: &str) -> Option<String> {
     let text = raw.trim();
     let re = regex_lite::Regex::new(concat!(
         r"(?:[sS](\d{1,2})[ ._-]*[eE]|(\d{1,2})[xX])(\d{1,3})",

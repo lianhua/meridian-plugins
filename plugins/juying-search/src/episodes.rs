@@ -55,7 +55,10 @@ pub fn from_resource(item: &Value, specs: &Value) -> EpisodeInfo {
     let mut texts: Vec<String> = Vec::new();
     for value in [
         field_str(item, &["episode_range", "episodes", "season_span"]),
-        field_str(specs, &["episode_range", "episodes", "season_span", "seasons"]),
+        field_str(
+            specs,
+            &["episode_range", "episodes", "season_span", "seasons"],
+        ),
         field_str(
             item,
             &[
