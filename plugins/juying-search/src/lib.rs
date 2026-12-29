@@ -118,12 +118,16 @@ mod guest {
         let data = send("GET", &api::search_path(keyword, kind), None)?;
         let mut out = Vec::new();
         for movie in api::parse_movies(&data).into_iter().take(api::MAX_MOVIES) {
-            for (index, resource) in cached_resources(movie.id)?.into_iter().enumerate() {
+            let mut resources = cached_resources(movie.id)?;
+            resources.sort_by_key(|r| {
+                std::cmp::Reverse(api::resource_score(r, query.season, query.episode))
+            });
+            for (index, resource) in resources.into_iter().enumerate() {
                 if let Some(item) = api::candidate(&movie, &resource, index) {
                     out.push(SearchCandidate {
                         candidate_id: item.id,
                         title: item.title,
-                        size_bytes: None,
+                        size_bytes: item.size_bytes,
                         resolution: item.resolution,
                         source_tag: item.source_tag,
                         subtitle_tag: item.subtitle_tag,

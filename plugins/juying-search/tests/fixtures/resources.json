@@ -12,6 +12,13 @@
       "subtitle_language": "zh_cn",
       "subtitle_type": "internal",
       "share_link": "https://pan.quark.cn/s/example",
+      "file_size": "10GB",
+      "specs": {
+        "season_span": "S1",
+        "episode_range": "1-12",
+        "file_size": "10GB"
+      },
+      "spec_badges": ["4K", "简中", "内封", "10GB"],
       "description": "4K 高码率"
     },
     {
@@ -19,6 +26,13 @@
       "resource_type": "115",
       "resource_type_display": "115 网盘",
       "resolution_display": "1080P",
+      "package_kind": "season_pack",
+      "specs": {
+        "season_span": "S2",
+        "episode_range": "第01-24集",
+        "file_size": "42.5GB"
+      },
+      "spec_badges": ["1080P", "42.5GB", "简中"],
       "share_link": "https://115.com/s/Example123?password=demo"
     },
     {
