@@ -178,11 +178,7 @@ fn coverage_text(item: &Value) -> Option<String> {
     if coverage
         .get("risks")
         .and_then(Value::as_array)
-        .is_some_and(|risks| {
-            risks
-                .iter()
-                .any(|r| r.as_str() == Some("season_conflict"))
-        })
+        .is_some_and(|risks| risks.iter().any(|r| r.as_str() == Some("season_conflict")))
     {
         return Some("季号与目录不一致，待核对".into());
     }
@@ -261,13 +257,11 @@ fn coverage_text(item: &Value) -> Option<String> {
 /// episode strings into a readable `S01 E01–E15` label.
 fn normalize_episode_span(raw: &str) -> Option<String> {
     let text = raw.trim();
-    let re = regex_lite::Pattern::new(
-        concat!(
-            r"(?i)(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)(\d{1,3})",
-            r"[ ._-]*(?:-|–|~|至)[ ._-]*",
-            r"(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)?(\d{1,3})(?![0-9a-z])",
-        ),
-    )
+    let re = regex_lite::Pattern::new(concat!(
+        r"(?i)(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)(\d{1,3})",
+        r"[ ._-]*(?:-|–|~|至)[ ._-]*",
+        r"(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)?(\d{1,3})(?![0-9a-z])",
+    ))
     .ok()?;
     let caps = re.captures(text)?;
     let season = caps
@@ -295,7 +289,15 @@ fn episode_hint(item: &Value, specs: &Value) -> Option<String> {
     for value in [
         text(item, &["episode_range", "episodes", "season_span"]),
         spec_text(specs, &["episode_range", "episodes", "season_span"]),
-        text(item, &["detected_filename", "resource_description", "description", "title"]),
+        text(
+            item,
+            &[
+                "detected_filename",
+                "resource_description",
+                "description",
+                "title",
+            ],
+        ),
     ] {
         if let Some(raw) = value
             && let Some(normalized) = normalize_episode_span(&raw)
