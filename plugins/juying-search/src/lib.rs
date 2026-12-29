@@ -41,10 +41,10 @@ mod guest {
     }
 
     fn key() -> Result<String, PluginError> {
-        Ok(host_secrets::get_secret("api_key")?
+        host_secrets::get_secret("api_key")?
             .map(|s| s.trim().to_owned())
             .filter(|s| !s.is_empty())
-            .ok_or_else(no_key)?)
+            .ok_or_else(no_key)
     }
 
     fn send(method: &str, path: &str, body: Option<Value>) -> Result<Value, PluginError> {
