@@ -95,7 +95,10 @@ mod guest {
             return Ok(api::parse_resources(&entry.data));
         }
         let data = send("GET", &api::resource_path(id), None)?;
-        if let Ok(bytes) = serde_json::to_vec(&api::CacheEntry { at: now(), data: data.clone() }) {
+        if let Ok(bytes) = serde_json::to_vec(&api::CacheEntry {
+            at: now(),
+            data: data.clone(),
+        }) {
             let _ = host_kv::set(&cache_key, &bytes);
         }
         Ok(api::parse_resources(&data))

@@ -80,9 +80,9 @@ pub fn search_path(keyword: &str, kind: Option<&str>) -> String {
         "/api/read/v1/movies/?q={}&page=1&page_size=20",
         utf8_percent_encode(keyword.trim(), NON_ALPHANUMERIC)
     );
-    if let Some(kind) = kind.filter(|k| {
-        matches!(*k, "movie" | "tv" | "anime" | "doc" | "variety" | "other")
-    }) {
+    if let Some(kind) =
+        kind.filter(|k| matches!(*k, "movie" | "tv" | "anime" | "doc" | "variety" | "other"))
+    {
         path.push_str("&type=");
         path.push_str(kind);
     }
@@ -94,7 +94,8 @@ pub fn resource_path(id: u64) -> String {
 }
 
 fn field<'a>(value: &'a Value, keys: &[&str]) -> Option<&'a Value> {
-    keys.iter().find_map(|key| value.get(*key).filter(|v| !v.is_null()))
+    keys.iter()
+        .find_map(|key| value.get(*key).filter(|v| !v.is_null()))
 }
 
 fn text(value: &Value, keys: &[&str]) -> Option<String> {
@@ -110,9 +111,7 @@ fn number(value: &Value, keys: &[&str]) -> Option<u64> {
 }
 
 pub fn parse_movies(data: &Value) -> Vec<Movie> {
-    let Some(items) = field(data, &["movies", "items", "results"])
-        .and_then(Value::as_array)
-    else {
+    let Some(items) = field(data, &["movies", "items", "results"]).and_then(Value::as_array) else {
         return Vec::new();
     };
     items
@@ -181,17 +180,13 @@ fn safe_link(raw: &str) -> String {
 
 fn share_code(link: &str) -> Option<String> {
     let url = Url::parse(link).ok()?;
-    if url.scheme() != "https"
-        || !matches!(url.host_str(), Some("115.com" | "www.115.com"))
-    {
+    if url.scheme() != "https" || !matches!(url.host_str(), Some("115.com" | "www.115.com")) {
         return None;
     }
     let path = url.path().strip_prefix("/s/")?;
     let code = path.strip_suffix('/').unwrap_or(path);
-    (!code.is_empty()
-        && code.len() <= 64
-        && code.bytes().all(|b| b.is_ascii_alphanumeric()))
-    .then(|| code.to_owned())
+    (!code.is_empty() && code.len() <= 64 && code.bytes().all(|b| b.is_ascii_alphanumeric()))
+        .then(|| code.to_owned())
 }
 
 pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Candidate> {
@@ -260,16 +255,8 @@ pub fn response_error(status: u16, body: &str, retry_after: Option<u32>) -> ApiE
             &format!("聚影 API Key 触发异常保护，正在冷静期{wait}"),
             true,
         ),
-        (429, _) => ApiError::new(
-            "RATE_LIMITED",
-            &format!("聚影请求受限{wait}"),
-            true,
-        ),
-        (503, _) => ApiError::new(
-            "SERVICE_UNAVAILABLE",
-            "聚影服务暂时繁忙，请稍后再试",
-            true,
-        ),
+        (429, _) => ApiError::new("RATE_LIMITED", &format!("聚影请求受限{wait}"), true),
+        (503, _) => ApiError::new("SERVICE_UNAVAILABLE", "聚影服务暂时繁忙，请稍后再试", true),
         (401 | 403, _) => ApiError::new(
             "AUTH_FAILED",
             &if message.is_empty() {
