@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "SidHub 搜索预览",
+      "fields": [],
+      "actions": [{ "id": "about", "label": "查看使用说明", "style": "primary" }]
+    }
+  ]
+}

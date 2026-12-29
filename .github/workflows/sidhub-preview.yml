@@ -1,0 +1,31 @@
+name: SidHub preview
+
+on:
+  push:
+    branches: [preview/sidhub-search]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: rustup toolchain install
+      - name: Run offline tests
+        run: cargo test -p meridian-plugin-sidhub
+      - name: Build preview component
+        run: cargo build -p meridian-plugin-sidhub --release --target wasm32-wasip2
+      - name: Stage preview files
+        run: |
+          mkdir -p preview/ui
+          cp target/wasm32-wasip2/release/meridian_plugin_sidhub.wasm preview/plugin.wasm
+          cp plugins/sidhub-search/{plugin.toml,README.md,LICENSE} preview/
+          cp plugins/sidhub-search/ui/schema.json preview/ui/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sidhub-preview
+          path: preview/
+          if-no-files-found: error

@@ -1,0 +1,24 @@
+[plugin]
+id = "net.community.sidhub-search"
+name = "SidHub 搜索（预览）"
+version = "0.1.0-preview.1"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["search"]
+allow_clone = false
+min_meridian_version = "0.1.0"
+description = "在发现与订阅中接入 SidHub 搜索。仅解析公开搜索页直接提供的资源链接，站点兼容性待验证。"
+author = "Community"
+license = "MIT"
+homepage = "https://sidhub.cc/"
+
+[permissions]
+http_domains = ["sidhub.cc"]
+config_domains = []
+events = []
+secrets = []
+library = []
+
+[ui]
+schema = "ui/schema.json"
