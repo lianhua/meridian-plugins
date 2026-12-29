@@ -258,9 +258,9 @@ fn coverage_text(item: &Value) -> Option<String> {
 fn normalize_episode_span(raw: &str) -> Option<String> {
     let text = raw.trim();
     let re = regex_lite::Regex::new(concat!(
-        r"(?i)(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)(\d{1,3})",
+        r"(?:[sS](\d{1,2})[ ._-]*[eE]|(\d{1,2})[xX])(\d{1,3})",
         r"[ ._-]*(?:-|–|~|至)[ ._-]*",
-        r"(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)?(\d{1,3})(?![0-9a-z])",
+        r"(?:[sS]\d{1,2}[ ._-]*[eE]|\d{1,2}[xX])?(\d{1,3})",
     ))
     .ok()?;
     let caps = re.captures(text)?;
@@ -268,13 +268,9 @@ fn normalize_episode_span(raw: &str) -> Option<String> {
         .get(1)
         .or_else(|| caps.get(2))
         .and_then(|m| m.as_str().parse::<u32>().ok());
-    let end_season = caps
-        .get(4)
-        .or_else(|| caps.get(5))
-        .and_then(|m| m.as_str().parse::<u32>().ok());
     let start = caps.get(3)?.as_str().parse::<u32>().ok()?;
-    let end = caps.get(6)?.as_str().parse::<u32>().ok()?;
-    if end < start || end_season.is_some_and(|s| Some(s) != season) {
+    let end = caps.get(4)?.as_str().parse::<u32>().ok()?;
+    if end < start {
         return None;
     }
     let prefix = season.map(|s| format!("S{s:02} ")).unwrap_or_default();
