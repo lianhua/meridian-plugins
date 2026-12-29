@@ -56,6 +56,7 @@ pub struct Resource {
     pub extraction_code: Option<String>,
     pub coverage: Option<String>,
     pub episode_hint: Option<String>,
+    pub created_date: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -304,6 +305,30 @@ fn episode_hint(item: &Value, specs: &Value) -> Option<String> {
     None
 }
 
+/// Keeps the calendar day from an RFC 3339 timestamp such as
+/// `2026-04-01T15:20:00+08:00`, or a ten-digit date string.
+fn created_date(item: &Value, specs: &Value) -> Option<String> {
+    let raw = text(
+        item,
+        &["created_at", "added_at", "share_date", "published_at", "created_date"],
+    )
+    .or_else(|| {
+        spec_text(
+            specs,
+            &["created_at", "added_at", "share_date", "published_at", "created_date"],
+        )
+    })?;
+    let day: String = raw.chars().take(10).collect();
+    let bytes = day.as_bytes();
+    let valid = bytes.len() == 10
+        && bytes[4] == b'-'
+        && bytes[7] == b'-'
+        && bytes[..4].iter().all(u8::is_ascii_digit)
+        && bytes[5..7].iter().all(u8::is_ascii_digit)
+        && bytes[8..10].iter().all(u8::is_ascii_digit);
+    valid.then_some(day)
+}
+
 pub fn parse_size(raw: &str) -> Option<u64> {
     let raw = raw.trim();
     let split = raw.find(|ch: char| ch.is_ascii_alphabetic())?;
@@ -376,6 +401,7 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
             );
             let hint = episode_hint(item, specs);
             let coverage = coverage_text(item);
+            let date = created_date(item, specs);
             Some(Resource {
                 link,
                 resource_type_display: clean(text(item, &["resource_type_display"])),
@@ -409,6 +435,7 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 extraction_code: clean(text(item, &["extraction_code"])),
                 coverage,
                 episode_hint: hint,
+                created_date: date,
             })
         })
         .collect()
@@ -586,6 +613,9 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
             parts.push((*part).to_owned());
         }
     }
+    if let Some(date) = resource.created_date.as_deref() {
+        parts.push(date.to_owned());
+    }
     let title: String = clean_label(&parts.join(" · ")).chars().take(180).collect();
     let subtitle_tag = match (
         resource.subtitle_language.as_deref(),
@@ -607,6 +637,7 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
         "extraction_code": resource.extraction_code,
         "coverage": resource.coverage,
         "episode_hint": resource.episode_hint,
+        "created_date": resource.created_date,
     });
     Some(Candidate {
         id: format!("juying:{}:{}", movie.id, index),
@@ -766,11 +797,14 @@ mod tests {
         let found = candidate(&list[0], &items[0], 0).unwrap();
         assert_eq!(
             found.title,
-            "流浪地球 · 核实 · 第 1 季 · 1–12 集 · 4K 高码率 · 夸克网盘"
+            "流浪地球 · 核实 · 第 1 季 · 1–12 集 · 4K 高码率 · 夸克网盘 · 2026-04-01"
         );
         assert_eq!(found.subtitle_tag.as_deref(), Some("zh_cn/internal"));
         assert_eq!(found.share_code, None);
         assert_eq!(found.size_bytes, Some(10 * 1024 * 1024 * 1024));
+        let extra: Value =
+            serde_json::from_str(found.extra_json.as_deref().unwrap_or("{}")).unwrap();
+        assert_eq!(extra["created_date"], "2026-04-01");
         let found115 = candidate(&list[0], &items[1], 1).unwrap();
         assert!(found115.title.contains("S02 E01–E15"));
         assert_eq!(found115.share_code.as_deref(), Some("Example123"));
