@@ -54,11 +54,6 @@ pub fn from_resource(item: &Value, specs: &Value) -> EpisodeInfo {
     }
     let mut texts: Vec<String> = Vec::new();
     for value in [
-        field_str(item, &["episode_range", "episodes", "season_span"]),
-        field_str(
-            specs,
-            &["episode_range", "episodes", "season_span", "seasons"],
-        ),
         field_str(
             item,
             &[
@@ -68,12 +63,37 @@ pub fn from_resource(item: &Value, specs: &Value) -> EpisodeInfo {
                 "title",
             ],
         ),
+        field_str(
+            item,
+            &[
+                "season_span",
+                "episode_range",
+                "episodes",
+                "seasons",
+            ],
+        ),
     ] {
         if let Some(text) = value
             && !texts.iter().any(|t| t == &text)
         {
             texts.push(text);
         }
+    }
+    let mut combined = String::new();
+    for key in ["season_span", "seasons"] {
+        if let Some(part) = field_str(item, &[key]).or_else(|| field_str(specs, &[key])) {
+            combined.push_str(&part);
+            combined.push(' ');
+            break;
+        }
+    }
+    if let Some(part) = field_str(item, &["episode_range", "episodes"])
+        .or_else(|| field_str(specs, &["episode_range", "episodes"]))
+    {
+        combined.push_str(&part);
+    }
+    if !combined.trim().is_empty() {
+        texts.push(combined);
     }
     for text in &texts {
         let ranges = parse_text(text);
@@ -152,6 +172,7 @@ fn from_coverage(value: &Value) -> Option<EpisodeInfo> {
 fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
     let text = raw.trim();
     let mut out = Vec::new();
+    let mut consumed = vec![false; text.len()];
 
     // s1e01-s1e15, S01E01~S01E15, 1x01-1x15
     let re = regex_lite::Regex::new(concat!(
@@ -161,6 +182,7 @@ fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
     ))
     .expect("static regex");
     for caps in re.captures_iter(text) {
+        let m = caps.get(0).expect("match exists");
         let season = caps
             .get(1)
             .or_else(|| caps.get(2))
@@ -172,8 +194,17 @@ fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
         ) && a <= b
         {
             out.push((season, a, b));
+            for i in m.start()..m.end() {
+                consumed[i] = true;
+            }
         }
     }
+
+    let remainder: String = text
+        .char_indices()
+        .filter(|(i, _)| !consumed[*i])
+        .map(|(_, ch)| ch)
+        .collect();
 
     // Single episode: s01e05, 1x05, E05, 第05集
     let single = regex_lite::Regex::new(concat!(
@@ -181,7 +212,7 @@ fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
         r"|第\s*(\d{1,3})\s*[集话話]",
     ))
     .expect("static regex");
-    for caps in single.captures_iter(text) {
+    for caps in single.captures_iter(&remainder) {
         let season = caps
             .get(1)
             .or_else(|| caps.get(2))
@@ -196,10 +227,10 @@ fn parse_text(raw: &str) -> Vec<(u32, u32, u32)> {
         }
     }
 
-    // 第1季 1-15集 / S01 1-15 / 第01-24集 / 1-12集 / 全24集
+    // 第1季 1-15集 / 第01-24集 / 1-12集 / 全24集
     let range = regex_lite::Regex::new(concat!(
         r"(?:第\s*(\d{1,2})\s*季|[sS](\d{1,2}))?[^\d]{0,6}",
-        r"(\d{1,3})\s*(?:-|–|~|至)\s*(\d{1,3})\s*集?",
+        r"(\d{1,3})\s*(?:-|–|~|至)\s*(\d{1,3})\s*集",
         r"|全\s*(\d{1,3})\s*集",
     ))
     .expect("static regex");
