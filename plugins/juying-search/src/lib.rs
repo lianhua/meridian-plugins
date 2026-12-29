@@ -1,5 +1,7 @@
 #[cfg(any(test, target_arch = "wasm32"))]
 mod api;
+#[cfg(any(test, target_arch = "wasm32"))]
+mod episodes;
 
 #[cfg(target_arch = "wasm32")]
 mod guest {
@@ -119,6 +121,14 @@ mod guest {
         let mut out = Vec::new();
         for movie in api::parse_movies(&data).into_iter().take(api::MAX_MOVIES) {
             let mut resources = cached_resources(movie.id)?;
+            if query.season.is_some() || query.episode.is_some() {
+                resources.retain(|r| {
+                    !matches!(
+                        r.episodes.covers(query.season, query.episode),
+                        Some(false)
+                    )
+                });
+            }
             resources.sort_by_key(|r| {
                 std::cmp::Reverse(api::resource_score(r, query.season, query.episode))
             });

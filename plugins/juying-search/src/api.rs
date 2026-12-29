@@ -1,5 +1,7 @@
 //! Host-independent parsing and URL building for the Juying personal read API.
 
+use crate::episodes::{self, EpisodeInfo};
+
 use percent_encoding::{NON_ALPHANUMERIC, utf8_percent_encode};
 use serde_json::{Value, json};
 use url::Url;
@@ -57,6 +59,7 @@ pub struct Resource {
     pub coverage: Option<String>,
     pub episode_hint: Option<String>,
     pub created_date: Option<String>,
+    pub episodes: EpisodeInfo,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -256,7 +259,7 @@ fn coverage_text(item: &Value) -> Option<String> {
 
 /// Normalizes `s1e01-s1e15`, `S01E01~S01E15`, `1x01-1x15` and similar
 /// episode strings into a readable `S01 E01–E15` label.
-fn normalize_episode_span(raw: &str) -> Option<String> {
+    fn normalize_episode_span(raw: &str) -> Option<String> {
     let text = raw.trim();
     let re = regex_lite::Regex::new(concat!(
         r"(?:[sS](\d{1,2})[ ._-]*[eE]|(\d{1,2})[xX])(\d{1,3})",
@@ -414,6 +417,7 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
             let hint = episode_hint(item, specs);
             let coverage = coverage_text(item);
             let date = created_date(item, specs);
+            let episodes = episodes::from_resource(item, specs);
             Some(Resource {
                 link,
                 resource_type_display: clean(text(item, &["resource_type_display"])),
@@ -448,6 +452,7 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 coverage,
                 episode_hint: hint,
                 created_date: date,
+                episodes,
             })
         })
         .collect()
@@ -597,19 +602,7 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
     if resource.link.is_empty() {
         return None;
     }
-    let mut parts: Vec<String> = vec![movie.title.clone()];
-    if let Some(coverage) = resource.coverage.as_deref() {
-        parts.push(clean_label(coverage));
-    } else if let Some(hint) = resource.episode_hint.as_deref() {
-        parts.push(clean_label(hint));
-    } else {
-        if let Some(span) = resource.season_span.as_deref() {
-            parts.push(clean_label(span));
-        }
-        if let Some(range) = resource.episode_range.as_deref() {
-            parts.push(clean_label(range));
-        }
-    }
+    let mut parts: Vec<String> = vec![movie.title.clone(), resource.episodes.label.clone()];
     if let Some(label) = resource_label(resource)
         && !parts.iter().any(|p| contains_ignore_ascii_case(p, &label))
     {
@@ -650,6 +643,8 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
         "coverage": resource.coverage,
         "episode_hint": resource.episode_hint,
         "created_date": resource.created_date,
+        "episode_label": resource.episodes.label,
+        "episode_ranges": resource.episodes.ranges,
     });
     Some(Candidate {
         id: format!("juying:{}:{}", movie.id, index),
@@ -809,7 +804,7 @@ mod tests {
         let found = candidate(&list[0], &items[0], 0).unwrap();
         assert_eq!(
             found.title,
-            "流浪地球 · 核实 · 第 1 季 · 1–12 集 · 4K 高码率 · 夸克网盘 · 2026-04-01"
+            "流浪地球 · S01 E01–E12 · 4K 高码率 · 夸克网盘 · 2026-04-01"
         );
         assert_eq!(found.subtitle_tag.as_deref(), Some("zh_cn/internal"));
         assert_eq!(found.share_code, None);
@@ -821,7 +816,7 @@ mod tests {
         assert!(found115.title.contains("S02 E01–E15"));
         assert_eq!(found115.share_code.as_deref(), Some("Example123"));
         let covered = candidate(&list[0], &items[2], 2).unwrap();
-        assert!(covered.title.contains("目录 · 第 2 季 · 1–3、5–8 集"));
+        assert!(covered.title.contains("S02 E01–E03、E05–E08"));
         assert!(candidate(&list[0], &items[3], 3).is_none());
     }
 
