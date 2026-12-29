@@ -307,7 +307,10 @@ pub fn points_view(data: &Value, url: &str) -> Value {
     let stats = field(data, &["stats", "data", "checkin"]).unwrap_or(data);
     json!({
         "account": text(stats, &["username", "nickname", "name", "email"]),
-        "balance": number(stats, &["points", "balance", "total_points", "current_points"]),
+        "balance": number(
+            stats,
+            &["balance", "total_points", "current_points", "points_balance"]
+        ),
         "error": null,
         "history": [],
         "url": url,
