@@ -14,7 +14,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.0",
       "name": "聚影资源搜索",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.juying-search-0.4.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.juying-search-0.5.0.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -26,9 +26,9 @@
           "api_key"
         ]
       },
-      "sha256": "458fe8063f947be66bc0ffbeb9c925a5aec0be9da7bed971a26367e2428af6ef",
-      "size": 186797,
-      "version": "0.4.0"
+      "sha256": "d1c47ae9c69a19cf7516f01ec5e059ae7cc1fa49be17bf86d48fd896a32f67e7",
+      "size": 194835,
+      "version": "0.5.0"
     },
     {
       "api_version": "1.0",
