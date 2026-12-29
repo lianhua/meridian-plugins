@@ -65,12 +65,7 @@ pub fn from_resource(item: &Value, specs: &Value) -> EpisodeInfo {
         ),
         field_str(
             item,
-            &[
-                "season_span",
-                "episode_range",
-                "episodes",
-                "seasons",
-            ],
+            &["season_span", "episode_range", "episodes", "seasons"],
         ),
     ] {
         if let Some(text) = value
