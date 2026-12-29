@@ -127,8 +127,10 @@ fn resource_link(raw: &str) -> Option<(String, String, Option<String>)> {
     let url = Url::parse(raw).ok()?;
     match url.scheme() {
         "https"
-            if matches!(url.host_str(), Some("115.com" | "www.115.com" | "115cdn.com"))
-                && url.username().is_empty()
+            if matches!(
+                url.host_str(),
+                Some("115.com" | "www.115.com" | "115cdn.com")
+            ) && url.username().is_empty()
                 && url.password().is_none()
                 && url.port().is_none() =>
         {
@@ -151,9 +153,9 @@ fn resource_link(raw: &str) -> Option<(String, String, Option<String>)> {
                 let hash = value.strip_prefix("urn:btih:")?;
                 if (hash.len() == 40 && hash.bytes().all(|ch| ch.is_ascii_hexdigit()))
                     || (hash.len() == 32
-                        && hash.bytes().all(|ch| {
-                            matches!(ch.to_ascii_uppercase(), b'A'..=b'Z' | b'2'..=b'7')
-                        }))
+                        && hash
+                            .bytes()
+                            .all(|ch| matches!(ch.to_ascii_uppercase(), b'A'..=b'Z' | b'2'..=b'7')))
                 {
                     Some(hash.to_ascii_lowercase())
                 } else {
@@ -196,7 +198,11 @@ mod tests {
             (403, "", PageError::Blocked),
             (429, "", PageError::Throttled),
             (200, "<title>Just a moment...</title>", PageError::Blocked),
-            (200, "<main><article><h2>详情</h2></article></main>", PageError::NoDirectLinks),
+            (
+                200,
+                "<main><article><h2>详情</h2></article></main>",
+                PageError::NoDirectLinks,
+            ),
         ] {
             let actual = response_candidates(status, body.as_bytes()).unwrap_err();
             assert_eq!(actual, wanted);
