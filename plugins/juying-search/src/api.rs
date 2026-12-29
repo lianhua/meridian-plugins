@@ -310,12 +310,24 @@ fn episode_hint(item: &Value, specs: &Value) -> Option<String> {
 fn created_date(item: &Value, specs: &Value) -> Option<String> {
     let raw = text(
         item,
-        &["created_at", "added_at", "share_date", "published_at", "created_date"],
+        &[
+            "created_at",
+            "added_at",
+            "share_date",
+            "published_at",
+            "created_date",
+        ],
     )
     .or_else(|| {
         spec_text(
             specs,
-            &["created_at", "added_at", "share_date", "published_at", "created_date"],
+            &[
+                "created_at",
+                "added_at",
+                "share_date",
+                "published_at",
+                "created_date",
+            ],
         )
     })?;
     let day: String = raw.chars().take(10).collect();
