@@ -19,7 +19,12 @@
         "file_size": "10GB"
       },
       "spec_badges": ["4K", "简中", "内封", "10GB"],
-      "description": "4K 高码率"
+      "description": "4K 高码率",
+      "coverage": {
+        "verified": {
+          "1": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        }
+      }
     },
     {
       "resource_id": 457,
@@ -33,7 +38,19 @@
         "file_size": "42.5GB"
       },
       "spec_badges": ["1080P", "42.5GB", "简中"],
-      "share_link": "https://115.com/s/Example123?password=demo"
+      "share_link": "https://115.com/s/Example123?password=demo",
+      "description": "S2E01-S2E15 1080P"
+    },
+    {
+      "resource_id": 459,
+      "resource_type_display": "夸克网盘",
+      "resolution_display": "4K",
+      "share_link": "https://pan.quark.cn/s/coverage",
+      "coverage": {
+        "observed": {
+          "2": [1, 2, 3, 5, 6, 7, 8]
+        }
+      }
     },
     {
       "resource_id": 458,

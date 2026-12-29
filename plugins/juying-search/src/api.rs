@@ -54,6 +54,8 @@ pub struct Resource {
     pub package_kind: Option<String>,
     pub badges: Vec<String>,
     pub extraction_code: Option<String>,
+    pub coverage: Option<String>,
+    pub episode_hint: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -168,6 +170,142 @@ fn badges(item: &Value) -> Vec<String> {
     out
 }
 
+/// Formats the site's verified/observed/claimed episode coverage the same way
+/// the web UI does (e.g. "核实 · 第 1 季 · 1–15 集").
+fn coverage_text(item: &Value) -> Option<String> {
+    let coverage = field(item, &["coverage", "package_coverage"])?;
+    let coverage = coverage.as_object()?;
+    if coverage
+        .get("risks")
+        .and_then(Value::as_array)
+        .is_some_and(|risks| {
+            risks
+                .iter()
+                .any(|r| r.as_str() == Some("season_conflict"))
+        })
+    {
+        return Some("季号与目录不一致，待核对".into());
+    }
+    let (source, map) = if let Some(obj) = coverage.get("verified").and_then(Value::as_object)
+        && !obj.is_empty()
+    {
+        ("核实", obj)
+    } else if let Some(obj) = coverage.get("observed").and_then(Value::as_object)
+        && !obj.is_empty()
+    {
+        ("目录", obj)
+    } else {
+        let claimed = coverage
+            .get("structured_claimed")
+            .or_else(|| coverage.get("claimed"))
+            .and_then(Value::as_object);
+        ("标注", claimed?)
+    };
+    let mut segments = Vec::new();
+    for (season, numbers) in map {
+        let episodes = numbers.as_array()?;
+        let mut sorted: Vec<u32> = episodes
+            .iter()
+            .filter_map(Value::as_u64)
+            .filter_map(|n| u32::try_from(n).ok())
+            .collect();
+        if sorted.is_empty() {
+            continue;
+        }
+        sorted.sort_unstable();
+        sorted.dedup();
+        let mut ranges = Vec::new();
+        let mut i = 0;
+        while i < sorted.len() {
+            let start = sorted[i];
+            let mut end = start;
+            while i + 1 < sorted.len() && sorted[i + 1] == end + 1 {
+                i += 1;
+                end = sorted[i];
+            }
+            ranges.push(if start == end {
+                start.to_string()
+            } else {
+                format!("{start}–{end}")
+            });
+            i += 1;
+        }
+        let season_label = if season == "?" {
+            "季号待核".to_owned()
+        } else {
+            format!("第 {season} 季")
+        };
+        segments.push(format!("{season_label} · {} 集", ranges.join("、")));
+    }
+    if segments.is_empty()
+        && let Some(seasons) = coverage.get("seasons").and_then(Value::as_array)
+    {
+        let list: Vec<String> = seasons
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_owned)
+            .collect();
+        if !list.is_empty() {
+            segments.push(format!("第 {} 季", list.join("、")));
+        }
+    }
+    if segments.is_empty() {
+        return None;
+    }
+    Some(format!("{source} · {}", segments.join(" / ")))
+}
+
+/// Normalizes `s1e01-s1e15`, `S01E01~S01E15`, `1x01-1x15` and similar
+/// episode strings into a readable `S01 E01–E15` label.
+fn normalize_episode_span(raw: &str) -> Option<String> {
+    let text = raw.trim();
+    let re = regex_lite::Pattern::new(
+        concat!(
+            r"(?i)(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)(\d{1,3})",
+            r"[ ._-]*(?:-|–|~|至)[ ._-]*",
+            r"(?:s(\d{1,2})[ ._-]*e|(\d{1,2})x)?(\d{1,3})(?![0-9a-z])",
+        ),
+    )
+    .ok()?;
+    let caps = re.captures(text)?;
+    let season = caps
+        .get(1)
+        .or_else(|| caps.get(2))
+        .and_then(|m| m.as_str().parse::<u32>().ok());
+    let end_season = caps
+        .get(4)
+        .or_else(|| caps.get(5))
+        .and_then(|m| m.as_str().parse::<u32>().ok());
+    let start = caps.get(3)?.as_str().parse::<u32>().ok()?;
+    let end = caps.get(6)?.as_str().parse::<u32>().ok()?;
+    if end < start || end_season.is_some_and(|s| Some(s) != season) {
+        return None;
+    }
+    let prefix = season.map(|s| format!("S{s:02} ")).unwrap_or_default();
+    Some(if start == end {
+        format!("{prefix}E{start:02}")
+    } else {
+        format!("{prefix}E{start:02}–E{end:02}")
+    })
+}
+
+fn episode_hint(item: &Value, specs: &Value) -> Option<String> {
+    for value in [
+        text(item, &["episode_range", "episodes", "season_span"]),
+        spec_text(specs, &["episode_range", "episodes", "season_span"]),
+        text(item, &["detected_filename", "resource_description", "description", "title"]),
+    ] {
+        if let Some(raw) = value
+            && let Some(normalized) = normalize_episode_span(&raw)
+        {
+            return Some(normalized);
+        }
+    }
+    None
+}
+
 pub fn parse_size(raw: &str) -> Option<u64> {
     let raw = raw.trim();
     let split = raw.find(|ch: char| ch.is_ascii_alphabetic())?;
@@ -238,6 +376,8 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 text(item, &["episode_range", "episodes"])
                     .or_else(|| spec_text(specs, &["episode_range", "episodes"])),
             );
+            let hint = episode_hint(item, specs);
+            let coverage = coverage_text(item);
             Some(Resource {
                 link,
                 resource_type_display: clean(text(item, &["resource_type_display"])),
@@ -269,6 +409,8 @@ pub fn parse_resources(data: &Value) -> Vec<Resource> {
                 package_kind: clean(text(item, &["package_kind_display", "package_kind"])),
                 badges: badges(item),
                 extraction_code: clean(text(item, &["extraction_code"])),
+                coverage,
+                episode_hint: hint,
             })
         })
         .collect()
@@ -419,11 +561,17 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
         return None;
     }
     let mut parts: Vec<String> = vec![movie.title.clone()];
-    if let Some(span) = resource.season_span.as_deref() {
-        parts.push(clean_label(span));
-    }
-    if let Some(range) = resource.episode_range.as_deref() {
-        parts.push(clean_label(range));
+    if let Some(coverage) = resource.coverage.as_deref() {
+        parts.push(clean_label(coverage));
+    } else if let Some(hint) = resource.episode_hint.as_deref() {
+        parts.push(clean_label(hint));
+    } else {
+        if let Some(span) = resource.season_span.as_deref() {
+            parts.push(clean_label(span));
+        }
+        if let Some(range) = resource.episode_range.as_deref() {
+            parts.push(clean_label(range));
+        }
     }
     if let Some(label) = resource_label(resource)
         && !parts.iter().any(|p| contains_ignore_ascii_case(p, &label))
@@ -459,6 +607,8 @@ pub fn candidate(movie: &Movie, resource: &Resource, index: usize) -> Option<Can
         "package_kind": resource.package_kind,
         "spec_badges": resource.badges,
         "extraction_code": resource.extraction_code,
+        "coverage": resource.coverage,
+        "episode_hint": resource.episode_hint,
     });
     Some(Candidate {
         id: format!("juying:{}:{}", movie.id, index),
@@ -614,16 +764,38 @@ mod tests {
         let resources: Value =
             serde_json::from_str(include_str!("../tests/fixtures/resources.json")).unwrap();
         let items = parse_resources(&resources);
-        assert_eq!(items.len(), 3);
+        assert_eq!(items.len(), 4);
         let found = candidate(&list[0], &items[0], 0).unwrap();
-        assert_eq!(found.title, "流浪地球 · S1 · 1-12 · 4K 高码率 · 夸克网盘");
+        assert_eq!(
+            found.title,
+            "流浪地球 · 核实 · 第 1 季 · 1–12 集 · 4K 高码率 · 夸克网盘"
+        );
         assert_eq!(found.subtitle_tag.as_deref(), Some("zh_cn/internal"));
         assert_eq!(found.share_code, None);
         assert_eq!(found.size_bytes, Some(10 * 1024 * 1024 * 1024));
         let found115 = candidate(&list[0], &items[1], 1).unwrap();
-        assert!(found115.title.contains("第01-24集"));
+        assert!(found115.title.contains("S02 E01–E15"));
         assert_eq!(found115.share_code.as_deref(), Some("Example123"));
-        assert!(candidate(&list[0], &items[2], 2).is_none());
+        let covered = candidate(&list[0], &items[2], 2).unwrap();
+        assert!(covered.title.contains("目录 · 第 2 季 · 1–3、5–8 集"));
+        assert!(candidate(&list[0], &items[3], 3).is_none());
+    }
+
+    #[test]
+    fn normalizes_episode_spans() {
+        assert_eq!(
+            normalize_episode_span("s1e01-s1e15").as_deref(),
+            Some("S01 E01–E15")
+        );
+        assert_eq!(
+            normalize_episode_span("S01E01~S01E15").as_deref(),
+            Some("S01 E01–E15")
+        );
+        assert_eq!(
+            normalize_episode_span("1x01-1x15").as_deref(),
+            Some("S01 E01–E15")
+        );
+        assert_eq!(normalize_episode_span("nonsense").as_deref(), None);
     }
 
     #[test]
