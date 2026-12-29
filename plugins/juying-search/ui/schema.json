@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "聚影账号",
+      "fields": [
+        {
+          "type": "secret_input",
+          "key": "api_key",
+          "vault_secret": "api_key",
+          "label": "个人 API Key",
+          "placeholder": "在聚影个人首页 · 接入查看或重置"
+        },
+        {
+          "type": "select",
+          "key": "route",
+          "label": "访问路线",
+          "default": "www.jying.top",
+          "options": [
+            { "value": "www.jying.top", "label": "海外主路线 (www.jying.top)" },
+            { "value": "jying.top", "label": "国内路线 (jying.top)" }
+          ]
+        }
+      ],
+      "actions": [
+        { "id": "test", "label": "测试连接", "style": "primary" }
+      ]
+    },
+    {
+      "title": "每日签到",
+      "points_action": "points",
+      "fields": [
+        {
+          "type": "schedule",
+          "key": "checkin_schedule",
+          "label": "定时签到",
+          "default": { "mode": "off" }
+        }
+      ],
+      "actions": [
+        { "id": "checkin", "label": "立即签到", "style": "primary" },
+        { "id": "stats", "label": "签到状态" }
+      ]
+    }
+  ]
+}

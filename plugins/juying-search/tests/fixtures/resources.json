@@ -1,0 +1,29 @@
+{
+  "status": "success",
+  "resources": [
+    {
+      "resource_id": 456,
+      "resource_type": "quark",
+      "resource_type_display": "夸克网盘",
+      "resolution": "4k",
+      "resolution_display": "4K",
+      "source": "web_dl",
+      "source_display": "WEB-DL/WEBRip",
+      "subtitle_language": "zh_cn",
+      "subtitle_type": "internal",
+      "share_link": "https://pan.quark.cn/s/example",
+      "description": "4K 高码率"
+    },
+    {
+      "resource_id": 457,
+      "resource_type": "115",
+      "resource_type_display": "115 网盘",
+      "resolution_display": "1080P",
+      "share_link": "https://115.com/s/Example123?password=demo"
+    },
+    {
+      "resource_id": 458,
+      "share_link": "javascript:alert(1)"
+    }
+  ]
+}

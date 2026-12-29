@@ -1,0 +1,27 @@
+[plugin]
+id = "org.meridian.juying-search"
+name = "聚影资源搜索"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["search", "task"]
+allow_clone = false
+min_meridian_version = "0.1.0"
+description = "用聚影个人 API Key 直连只读接口，在发现与订阅中选资源，并支持每日签到。"
+author = "Community"
+license = "MIT"
+homepage = "https://www.jying.top/"
+
+[permissions]
+http_domains = ["www.jying.top", "jying.top"]
+config_domains = []
+events = []
+secrets = ["api_key"]
+library = []
+
+[secret_labels]
+api_key = "聚影个人 API Key"
+
+[ui]
+schema = "ui/schema.json"

@@ -1,0 +1,16 @@
+{
+  "status": "success",
+  "movies": [
+    {
+      "id": 123,
+      "title": "流浪地球",
+      "original_title": "The Wandering Earth",
+      "movie_type": "movie",
+      "release_year": 2019,
+      "resource_count": 3
+    }
+  ],
+  "page": 1,
+  "page_size": 20,
+  "has_next": false
+}
