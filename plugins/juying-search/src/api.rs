@@ -616,10 +616,7 @@ mod tests {
         let items = parse_resources(&resources);
         assert_eq!(items.len(), 3);
         let found = candidate(&list[0], &items[0], 0).unwrap();
-        assert_eq!(
-            found.title,
-            "流浪地球 · S1 · 1-12 · 4K 高码率 · 夸克网盘"
-        );
+        assert_eq!(found.title, "流浪地球 · S1 · 1-12 · 4K 高码率 · 夸克网盘");
         assert_eq!(found.subtitle_tag.as_deref(), Some("zh_cn/internal"));
         assert_eq!(found.share_code, None);
         assert_eq!(found.size_bytes, Some(10 * 1024 * 1024 * 1024));
