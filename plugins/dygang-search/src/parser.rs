@@ -119,9 +119,7 @@ pub fn detail(body: &[u8], url: &str) -> Option<Detail> {
             .contains(&x.to_ascii_uppercase())
     })
     .map(|x| x.to_string());
-    let subtitle = [
-        "简中", "简英", "中字", "双语", "内封", "外挂", "英语", "中文字幕",
-    ]
+    let subtitle = ["简中", "简英", "中字", "双语", "内封", "外挂", "英语", "中文字幕"]
     .iter()
     .find(|x| content.contains(**x))
     .map(|x| x.to_string());
@@ -131,9 +129,7 @@ pub fn detail(body: &[u8], url: &str) -> Option<Detail> {
         id: url.to_owned(),
         title: format!(
             "【{}】【{}】{}{}",
-            resolution
-                .clone()
-                .unwrap_or_else(|| "分辨率未标注".into()),
+            resolution.clone().unwrap_or_else(|| "分辨率未标注".into()),
             episode,
             date.as_deref()
                 .map(|d| format!("【{d}】"))
