@@ -1,0 +1,23 @@
+[plugin]
+id = "org.meridian.dygang-search"
+name = "电影港磁力搜索"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["search"]
+allow_clone = false
+min_meridian_version = "0.1.0"
+description = "搜索电影港公开页面，解析磁力资源并突出显示分辨率、季集和发布日期。"
+author = "Community"
+license = "MIT"
+homepage = "https://www.dygangs.me/"
+
+[permissions]
+http_domains = ["www.dygangs.me"]
+config_domains = []
+events = []
+secrets = []
+
+[ui]
+schema = "ui/schema.json"

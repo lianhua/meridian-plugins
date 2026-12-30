@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "电影港",
+      "fields": [],
+      "actions": [
+        { "id": "about", "label": "查看说明", "style": "primary" }
+      ]
+    }
+  ]
+}
