@@ -61,6 +61,33 @@
       "capabilities": [
         "search"
       ],
+      "description": "登录猫寻影视账号，搜索影视作品的 115 分享、磁力与其他网盘资源。",
+      "homepage": "https://mx.agentsicom.com/",
+      "id": "org.meridian.maoxun-search",
+      "license": "MIT",
+      "min_meridian_version": "0.1.0",
+      "name": "猫寻影视资源搜索",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.maoxun-search-0.1.0.tar.gz",
+      "permissions": {
+        "config_domains": [],
+        "http_domains": [
+          "mx.agentsicom.com"
+        ],
+        "library": [],
+        "secrets": [
+          "password"
+        ]
+      },
+      "sha256": "990db5e718301788a108c64e580a589baf4c70d593195ba420b5e829273a1a3e",
+      "size": 171730,
+      "version": "0.1.0"
+    },
+    {
+      "api_version": "1.0",
+      "author": "Community",
+      "capabilities": [
+        "search"
+      ],
       "description": "在发现与订阅中接入 SidHub 搜索。仅解析公开搜索页直接提供的资源链接，站点兼容性待验证。",
       "homepage": "https://sidhub.cc/",
       "id": "net.community.sidhub-search",
