@@ -1,6 +1,6 @@
 # 电影港磁力搜索
 
-接入 Meridian「发现与订阅 → 选资源」。插件使用电影港公开搜索表单 `POST /e/search/index.php`（字段 `tempid=1`、`tbname=article`、`keyboard`、`show`），再读取详情页中的公开 `magnet:` 链接。
+接入 Meridian「发现与订阅 → 选资源」。插件使用电影港公开搜索表单 `POST /e/search/index.php`（字段 `tempid=1`、`tbname=article`、`keyboard`、`show`），再读取详情页中的公开 `magnet:` 链接。站点页面为 GB2312 编码，插件按 GBK 提交搜索词并解码页面；结果附带 `info_hash` 供宿主去重，日期按北京时间补为 RFC 3339。
 
 候选标题会把分辨率、季集、日期放在前面：例如 `【1080P】【S01 E01–E15】【2026-12-29】剧名`。站点没有集数时显示 `【集数未标注】`，不会把总集数当作具体范围。磁力链接交给 Meridian 已配置的下载器，插件不登录、不绕过验证、不下载文件。
 

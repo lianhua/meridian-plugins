@@ -9,7 +9,7 @@ license = "MIT"
 crate-type = ["cdylib"]
 
 [dependencies]
-percent-encoding = "2.3"
+encoding_rs = "0.8"
 regex-lite = "0.1"
 scraper = { version = "0.24", default-features = false }
 serde.workspace = true

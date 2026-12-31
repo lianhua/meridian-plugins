@@ -14,6 +14,11 @@ mod guest {
 
     struct Dygang;
 
+    /// 单次搜索最多 1 次 POST + 1 次结果页 + 8 次详情页 = 10 个请求，留足 16 个预算。
+    const MAX_DETAIL_PAGES: usize = 8;
+    const MAX_MAGNETS_PER_PAGE: usize = 12;
+    const MAX_CANDIDATES: usize = 60;
+
     fn fail(code: &str, message: &str) -> PluginError {
         PluginError {
             code: code.into(),
@@ -22,11 +27,9 @@ mod guest {
         }
     }
 
-    fn fetch(
-        method: &str,
-        url: &str,
-        body: Option<Vec<u8>>,
-    ) -> Result<(u16, Vec<(String, String)>, Vec<u8>), PluginError> {
+    type HttpResponse = (u16, Vec<(String, String)>, Vec<u8>);
+
+    fn fetch(method: &str, url: &str, body: Option<Vec<u8>>) -> Result<HttpResponse, PluginError> {
         let mut headers = vec![("accept".into(), "text/html".into())];
         if body.is_some() {
             headers.push((
@@ -65,6 +68,10 @@ mod guest {
             let url = url::Url::parse("https://www.dygangs.me/e/search/index.php")
                 .and_then(|u| u.join(&path))
                 .map_err(|_| fail("SITE_UNAVAILABLE", "电影港搜索跳转地址无效"))?;
+            // 帝国 CMS 用 searchid=0 表示没有匹配结果，不必再请求结果页。
+            if url.query_pairs().any(|(k, v)| k == "searchid" && v == "0") {
+                return Ok(Vec::new());
+            }
             let (s, _, b) = fetch("GET", url.as_str(), None)?;
             if s != 200 {
                 return Err(fail("SITE_UNAVAILABLE", &format!("电影港搜索返回 {s}")));
@@ -78,16 +85,37 @@ mod guest {
                 &format!("电影港搜索返回 {status}"),
             ));
         };
+        let page = parser::decode_html(&search_html);
+        if page.contains("验证码") {
+            return Err(fail(
+                "SITE_UNAVAILABLE",
+                "电影港要求验证码，插件不会绕过，请稍后再试",
+            ));
+        }
         let links = parser::detail_links(&search_html);
         let mut out = Vec::new();
-        for link in links.into_iter().take(12) {
-            let (s, _, b) = fetch("GET", &link)
-                .map_err(|_| fail("SITE_UNAVAILABLE", "电影港详情页请求失败"))?;
+        for link in links.into_iter().take(MAX_DETAIL_PAGES) {
+            if out.len() >= MAX_CANDIDATES {
+                break;
+            }
+            let Ok((s, _, b)) = fetch("GET", &link, None) else {
+                continue;
+            };
             if s != 200 {
                 continue;
             }
             if let Some(item) = parser::detail(&b, &link) {
-                for (index, magnet) in item.magnets.iter().enumerate() {
+                for (index, magnet) in item.magnets.iter().take(MAX_MAGNETS_PER_PAGE).enumerate() {
+                    if out.len() >= MAX_CANDIDATES {
+                        break;
+                    }
+                    let mut extra = serde_json::json!({
+                        "published": item.date,
+                        "episode_label": item.episode
+                    });
+                    if let Some(hash) = parser::info_hash(magnet) {
+                        extra["info_hash"] = serde_json::Value::String(hash);
+                    }
                     out.push(SearchCandidate {
                         candidate_id: format!("{}:{index}", item.id),
                         title: item.title.clone(),
@@ -97,13 +125,7 @@ mod guest {
                         subtitle_tag: item.subtitle.clone(),
                         magnet_or_url: Some(magnet.clone()),
                         share_code: None,
-                        extra_json: Some(
-                            serde_json::json!({
-                                "published": item.date,
-                                "episode_label": item.episode
-                            })
-                            .to_string(),
-                        ),
+                        extra_json: Some(extra.to_string()),
                     });
                 }
             }
