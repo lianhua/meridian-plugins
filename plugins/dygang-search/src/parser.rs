@@ -215,6 +215,17 @@ pub fn magnet_episode(magnet: &str) -> Option<(String, u32, u32)> {
     None
 }
 
+/// 从磁力 `xl` 参数读取精确字节数（exact length）；站点未提供时返回 None。
+pub fn magnet_size(magnet: &str) -> Option<u64> {
+    let url = Url::parse(magnet).ok()?;
+    let raw = url
+        .query_pairs()
+        .find(|(k, _)| k.eq_ignore_ascii_case("xl"))
+        .map(|(_, v)| v.into_owned())?;
+    let size = raw.parse::<u64>().ok()?;
+    (size > 0 && size <= 100 * 1024_u64.pow(4)).then_some(size)
+}
+
 /// 集数信息：(展示标签, 起始集, 结束集)
 pub type MagnetEpisode = (String, u32, u32);
 pub type SortedMagnet = (String, Option<MagnetEpisode>);
@@ -413,6 +424,28 @@ mod tests {
             .map(|(_, ep)| ep.map(|(label, _, _)| label).unwrap_or_default())
             .collect();
         assert_eq!(labels, ["E25", "E24", "E16", "E14–E16", "E01–E04"]);
+    }
+
+    #[test]
+    fn magnet_size_reads_xl() {
+        assert_eq!(
+            magnet_size(
+                "magnet:?xt=urn:btih:19191ad2848a36f50e47dce6413ea622f1f6287a&xl=2423969313&dn=%E7%94%B5%E5%BD%B1"
+            ),
+            Some(2_423_969_313)
+        );
+        assert_eq!(
+            magnet_size("magnet:?xt=urn:btih:19191ad2848a36f50e47dce6413ea622f1f6287a&dn=abc"),
+            None
+        );
+        assert_eq!(
+            magnet_size("magnet:?xt=urn:btih:19191ad2848a36f50e47dce6413ea622f1f6287a&xl=0"),
+            None
+        );
+        assert_eq!(
+            magnet_size("magnet:?xt=urn:btih:19191ad2848a36f50e47dce6413ea622f1f6287a&xl=abc"),
+            None
+        );
     }
 
     #[test]

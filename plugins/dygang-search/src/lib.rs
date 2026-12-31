@@ -134,7 +134,7 @@ mod guest {
                     out.push(SearchCandidate {
                         candidate_id: format!("{}:{index}", item.id),
                         title,
-                        size_bytes: None,
+                        size_bytes: parser::magnet_size(&magnet),
                         resolution: item.resolution.clone(),
                         source_tag: Some("电影港".into()),
                         subtitle_tag: item.subtitle.clone(),
