@@ -13,7 +13,7 @@
       "license": "MIT",
       "min_meridian_version": "0.1.0",
       "name": "电影港磁力搜索",
-      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.dygang-search-0.1.0.tar.gz",
+      "package_url": "https://github.com/lianhua/meridian-plugins/releases/download/packages/org.meridian.dygang-search-0.1.1.tar.gz",
       "permissions": {
         "config_domains": [],
         "http_domains": [
@@ -22,9 +22,9 @@
         "library": [],
         "secrets": []
       },
-      "sha256": "f1c386a4334ed2eb320a2a865c839aaab7b79ef57ec231e5da252de1775a94dd",
-      "size": 481135,
-      "version": "0.1.0"
+      "sha256": "53d3cd2efba8ad571a18dc05d95644528eff0c78735c90351f4cf6ab07e490b1",
+      "size": 481142,
+      "version": "0.1.1"
     },
     {
       "api_version": "1.0",
