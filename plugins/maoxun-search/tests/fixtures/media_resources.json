@@ -1,0 +1,194 @@
+{
+  "status": {
+    "code": "ok",
+    "message": "OK"
+  },
+  "response": {
+    "configured": true,
+    "fromCache": true,
+    "cacheLayer": "L2-SWR",
+    "partialHint": true,
+    "fetchedAt": "2026-12-31T04:10:36.411Z",
+    "results": {
+      "cloud": [
+        {
+          "id": "636057ffcf7546bbe221490fa5c42ebfba20c7e28088425d029724d3b559c3fa",
+          "title": "星际穿越 (2014) LGNB顶级封装][星际穿越][4K-REMUX][杜比视界+HDR][英语+HBO台配国语+中影国语+HBO粤语+日语+德语+法语+俄语+捷克语+波兰语+意大利语+西班牙语+葡萄牙语][中英特效字幕+国语特效字幕+官方中文字幕][MKV][105.86GB][Interstellar.2014.UHD.Bluray.REMUX.2160p.HEVC.DV.HDR.TrueHD.7.1.Atmos@oSpecialCN]",
+          "sources": [
+            "tg:QukanMovie"
+          ],
+          "provider": "115",
+          "shareUrl": "https://115cdn.com/s/swh9ydz3h88?password=LGNB",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-07-08T12:10:37Z",
+          "accessCode": "LGNB",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "alive",
+          "healthSummary": "链接有效",
+          "healthCheckedAt": "2026-12-31T04:10:34.180Z"
+        },
+        {
+          "id": "4e56f42540d3e890cf0c9cd3816584e2044002f0c31f281c294cc3b523235408",
+          "title": "星际穿越[中英特效字幕]Interstellar.2014.IMAX.BD1080P[10G][百度/夸克]",
+          "sources": [
+            "plugin:leso"
+          ],
+          "provider": "quark",
+          "shareUrl": "https://pan.quark.cn/s/46c97b62ba21",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-12-12T10:21:00+08:00",
+          "accessCode": "74sb",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "alive",
+          "healthSummary": "链接有效",
+          "healthCheckedAt": "2026-12-31T03:36:24.465Z"
+        },
+        {
+          "id": "5d8a55b8b23c8f0930f80e43cb92b6702b62c133685df78b8046b81923c7400d",
+          "title": "星际穿越[中文字幕+国语音轨].Interstellar.2014.2160p.WEB-DL.H264.DDP5.1-TAGWEB",
+          "sources": [
+            "plugin:yunso"
+          ],
+          "provider": "xunlei",
+          "shareUrl": "https://pan.xunlei.com/s/VP1ja0Zd5DK608eiBW6HbPWrA1?pwd=r5p4&",
+          "matchedBy": "title_zh",
+          "updatedAt": "0001-01-01T00:00:00Z",
+          "accessCode": "r5p4",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "alive",
+          "healthSummary": "链接有效",
+          "healthCheckedAt": "2026-12-31T04:10:34.180Z"
+        },
+        {
+          "id": "88b999f507a7c7582f9cd1ef6e020e16564d0f8dd4ca6555536613866af19aee",
+          "title": "星际穿越.Interstellar.2014.BluRay.1080p.x265.10bit.2Audio.MNHD-FRDS|https://pan.quark.cn/s/e805e8cc7e21",
+          "sources": [
+            "tg:zdqxm"
+          ],
+          "provider": "quark",
+          "shareUrl": "https://pan.quark.cn/s/e805e8cc7e21",
+          "matchedBy": "title_zh",
+          "updatedAt": "2024-12-15T06:03:52Z",
+          "accessCode": "",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "alive",
+          "healthSummary": "链接有效",
+          "healthCheckedAt": "2026-12-31T03:09:11.981Z"
+        },
+        {
+          "id": "ac2a116de65ed9b47013c4183225876365ed6ed435a5622c320011f797f4c8f1",
+          "title": "星际穿越[中英特效字幕]Interstellar.2014.IMAX.BD1080P[10G][百度/夸克]",
+          "sources": [
+            "plugin:leso"
+          ],
+          "provider": "baidu",
+          "shareUrl": "https://pan.baidu.com/s/10HJZVJBGVUScKzb-4k3r_g?pwd=74sb",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-12-12T10:21:00+08:00",
+          "accessCode": "74sb",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "unchecked",
+          "healthSummary": "",
+          "healthCheckedAt": null
+        },
+        {
+          "id": "10dc5ccf53860c2a2b8d534cd7a83ff1af146185745ca9954a9c9bcb8b0b42c7",
+          "title": "星际穿越 Interstellar (2014) 4K原盘REMUX",
+          "sources": [
+            "plugin:meitizy"
+          ],
+          "provider": "quark",
+          "shareUrl": "https://pan.quark.cn/s/78687fe09dfe",
+          "matchedBy": "title_zh",
+          "updatedAt": "2026-04-15T16:03:33Z",
+          "accessCode": "",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "unchecked",
+          "healthSummary": "",
+          "healthCheckedAt": null
+        },
+        {
+          "id": "6714bd20dec027fd9486125e33a8472ead2946ada0c3f1e454b213bb45ccda72",
+          "title": "008.星际穿越.Interstellar.2014.IMAX.2022.UHD.BluRay.2160p.10bit.DoVi.2Audio.DTS-HDMA5.1.x264-CMCT",
+          "sources": [
+            "plugin:yunso"
+          ],
+          "provider": "quark",
+          "shareUrl": "https://pan.quark.cn/s/3a7257ad4529",
+          "matchedBy": "title_zh",
+          "updatedAt": "0001-01-01T00:00:00Z",
+          "accessCode": "",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "unchecked",
+          "healthSummary": "",
+          "healthCheckedAt": null
+        },
+        {
+          "id": "3de7e3340bae070dc72b8d1b6d81a32d06e475ce65d347bbe29f3c7a011a2cb6",
+          "title": "豆9.3分 星际穿越 Interstellar-2014年剧情片",
+          "sources": [
+            "plugin:ikantv"
+          ],
+          "provider": "xunlei",
+          "shareUrl": "https://pan.xunlei.com/s/VP4y3zoEmDEkb2uCB-auelOzA1?pwd=cu75",
+          "matchedBy": "title_zh",
+          "updatedAt": "2026-12-31T11:09:10+08:00",
+          "accessCode": "cu75",
+          "deadReports": 0,
+          "status": "normal",
+          "healthState": "unchecked",
+          "healthSummary": "",
+          "healthCheckedAt": null
+        }
+      ],
+      "magnet": [
+        {
+          "id": "d60c335e3ad6af1db53903e3637197caca1d4b8096b5703f05cd57192707adc4",
+          "title": "星际穿越-星际穿越.Interstellar.2014.IMAX.BluRay.1080p.AVC.DTS-HD.MA.5.1.x264-MgB.[ETRG].13.98GB",
+          "sources": [
+            "plugin:clxiong"
+          ],
+          "provider": "magnet",
+          "magnetUri": "magnet:?xt=urn:btih:406e99711f75cd25d1f7c9bcbec270e7cca3d447",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-01-03T00:00:00Z",
+          "deadReports": 0,
+          "status": "normal"
+        },
+        {
+          "id": "8e501eac00efa177563608b7317a525b8182653a117e10ce5ec089fcd2f90f42",
+          "title": "星际穿越-星际穿越.Interstellar.2014.1080p.READ.NFO.BluRay.x265-DAA.11.22GB",
+          "sources": [
+            "plugin:clxiong"
+          ],
+          "provider": "magnet",
+          "magnetUri": "magnet:?xt=urn:btih:864e723547f1a575751f1c8ba5fb7e0f9ceb3607",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-01-03T00:00:00Z",
+          "deadReports": 0,
+          "status": "normal"
+        },
+        {
+          "id": "b76faa65d022119d612a5c66a1a47ecf2565140b879ab4f8f38abd6dfa11d77c",
+          "title": "星际穿越-星际穿越.Interstellar.2014.1080p.BluRay.H264.AAC-RARBG.3.23GB",
+          "sources": [
+            "plugin:clxiong"
+          ],
+          "provider": "magnet",
+          "magnetUri": "magnet:?xt=urn:btih:7e73ef6fa1f2c495720d268794c55d020d8b4fcb",
+          "matchedBy": "title_zh",
+          "updatedAt": "2025-01-03T00:00:00Z",
+          "deadReports": 0,
+          "status": "normal"
+        }
+      ]
+    }
+  }
+}

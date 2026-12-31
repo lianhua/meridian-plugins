@@ -1,0 +1,77 @@
+{
+  "status": {
+    "code": "ok",
+    "message": "OK"
+  },
+  "response": {
+    "items": [
+      {
+        "id": "99",
+        "source": "curated",
+        "external_id": "movie:interstellar",
+        "title_zh": "星际穿越",
+        "title_orig": "Interstellar",
+        "media_type": "movie",
+        "release_year": 2014,
+        "score": "9.40",
+        "poster_url": "/api/v3/plugins/acgn/media/99/poster",
+        "summary": "一支先驱者团队肩负人类历史上最重要的使命。前飞行员、如今务农的库珀不得不离开家人和濒临崩溃的地球，率领探险队前往银河系之外，寻找人类在星辰间延续未来的可能。",
+        "episodes": null,
+        "media_id": "99",
+        "title": "星际穿越",
+        "detail_url": "/media/99"
+      },
+      {
+        "id": "54675",
+        "source": "tmdb",
+        "external_id": "movie:301959",
+        "title_zh": "星际穿越：诺兰的奥德赛",
+        "title_orig": "Interstellar: Nolan's Odyssey",
+        "media_type": "movie",
+        "release_year": 2014,
+        "score": "7.80",
+        "poster_url": "/api/v3/plugins/acgn/media/54675/poster",
+        "summary": "与诺兰的《星际穿越》一起穿越星空和太空。",
+        "episodes": null,
+        "media_id": "54675",
+        "title": "星际穿越：诺兰的奥德赛",
+        "detail_url": "/media/54675"
+      },
+      {
+        "id": "54673",
+        "source": "tmdb",
+        "external_id": "movie:529107",
+        "title_zh": "走进《星际穿越》",
+        "title_orig": "Inside 'Interstellar'",
+        "media_type": "movie",
+        "release_year": 2015,
+        "score": "7.00",
+        "poster_url": "/api/v3/plugins/acgn/media/54673/poster",
+        "summary": "该纪录片共分为14个片段： 绘制星际旅程：（7:49）；在库珀农场的生活（9:43）；尘埃 ( 2:38)； Tars 和 Case（9:27）；星际之声（1:20）；宇航服（4:31）；耐力（9:24）；在冰岛拍摄米勒的星球和曼恩的星球（12:42）；漫游者和登陆者（12:20）；太空中的微缩模型（5:29）；零重力模拟（5:31）；天体地标（13:22）；跨越所有维度和时间（9:02）；最终想法（6:02）。  演员和工作人员在这里讨论项目起源、电影的图像、抱负、融入 IMAX 镜头、电影中的人为元素、卡尔加里以外的手臂拍摄地点、布景建设和设计、使用真实玉米、机械角色，包括背景故事、设计，将实际效果和数字效果相结合使它们栩栩如生，角色的差异，角色背后的人类表演，电影音乐背后的创作过程，冰岛地点，车辆内饰，模拟没有重力的过程，对后代至关重要的最终电影视觉效果以及影响和灵感。",
+        "episodes": null,
+        "media_id": "54673",
+        "title": "走进《星际穿越》",
+        "detail_url": "/media/54673"
+      },
+      {
+        "id": "54674",
+        "source": "tmdb",
+        "external_id": "movie:336592",
+        "title_zh": "星际穿越中的科学",
+        "title_orig": "The Science of Interstellar",
+        "media_type": "movie",
+        "release_year": 2014,
+        "score": "6.90",
+        "poster_url": "/api/v3/plugins/acgn/media/54674/poster",
+        "summary": "探索频道特别节目《星际穿越》的科学（The Science of Interstellar）。《星际穿越》邀请到了物理学家基普·索恩担任监制，涉及大量专业理论。本节目涵盖了片中关键要素的科学和理论。诺兰兄弟、制片人、包括索恩在内的众多科学家纷纷露面。马修·麦康纳亲自任解说。",
+        "episodes": null,
+        "media_id": "54674",
+        "title": "星际穿越中的科学",
+        "detail_url": "/media/54674"
+      }
+    ],
+    "resources": [],
+    "fallbackRecommendations": [],
+    "total": 5
+  }
+}

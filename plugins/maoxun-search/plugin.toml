@@ -1,0 +1,27 @@
+[plugin]
+id = "org.meridian.maoxun-search"
+name = "猫寻影视资源搜索"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["search"]
+allow_clone = false
+min_meridian_version = "0.1.0"
+description = "登录猫寻影视账号，搜索影视作品的 115 分享、磁力与其他网盘资源。"
+author = "Community"
+license = "MIT"
+homepage = "https://mx.agentsicom.com/"
+
+[permissions]
+http_domains = ["mx.agentsicom.com"]
+config_domains = []
+events = []
+secrets = ["password"]
+library = []
+
+[secret_labels]
+password = "猫寻影视密码"
+
+[ui]
+schema = "ui/schema.json"

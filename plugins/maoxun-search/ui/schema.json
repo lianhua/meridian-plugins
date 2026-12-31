@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "猫寻账号",
+      "fields": [
+        {
+          "type": "text_input",
+          "key": "username",
+          "label": "用户名",
+          "placeholder": "猫寻影视登录用户名"
+        },
+        {
+          "type": "secret_input",
+          "key": "password",
+          "vault_secret": "password",
+          "label": "密码",
+          "placeholder": "猫寻影视登录密码"
+        }
+      ],
+      "actions": [
+        { "id": "test", "label": "测试登录", "style": "primary" },
+        { "id": "about", "label": "查看说明" }
+      ]
+    },
+    {
+      "title": "搜索选项",
+      "fields": [
+        {
+          "type": "toggle",
+          "key": "all_providers",
+          "label": "显示夸克 / 百度 / 迅雷等其他网盘（仅作参考，无法直接取用）",
+          "default": false
+        },
+        {
+          "type": "toggle",
+          "key": "refresh",
+          "label": "实时刷新资源（每次搜索较慢）",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

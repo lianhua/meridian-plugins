@@ -539,6 +539,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "meridian-plugin-maoxun"
+version = "0.1.0"
+dependencies = [
+ "percent-encoding",
+ "serde",
+ "serde_json",
+ "url",
+ "wit-bindgen",
+]
+
+[[package]]
 name = "meridian-plugin-sidhub"
 version = "0.1.0-preview.1"
 dependencies = [
