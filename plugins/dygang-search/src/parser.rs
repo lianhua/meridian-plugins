@@ -16,6 +16,24 @@ static EPISODE: LazyLock<Regex> = LazyLock::new(|| {
 });
 static BTIH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(?i)xt=urn:btih:([0-9a-f]{40})").unwrap());
+/// 磁力文件名里的集数：S01E24 / 第24集 / 01-04 / 24 等（按优先级逐个匹配）。
+static SEASON_EP: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(?i)S(\d{1,2})\s*E(\d{1,3})(?:\s*[-–~]\s*(?:S\d{1,2}\s*)?E?(\d{1,3}))?").unwrap()
+});
+static CN_RANGE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"第?\s*(\d{1,3})\s*[-–~至]\s*(\d{1,3})\s*集").unwrap());
+static CN_SINGLE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"第\s*(\d{1,3})\s*集|(\d{1,3})\s*集").unwrap());
+static BARE_RANGE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(\d{1,3})\s*[-–~]\s*(\d{1,3})").unwrap());
+static BARE_SINGLE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(\d{1,3})").unwrap());
+/// 磁力文件名常见技术字段与年份，识别集数前先剔除，避免 2160p / 60fps / 2025 误判。
+static TECH_TOKEN: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?i)(?:[.\s_-]?(?:19|20)\d{2}|[.\s_-]?(?:[247]160p|1080p|720p|480p|2160|1080|720|60fps|30fps|24fps|23\.976fps|x26[45]|h\.?26[45]|hevc|avc|web-?dl|bluray|bdrip|remux|aac|dts|flac|10bit|8bit|国粤双语|中英双字))+",
+    )
+    .unwrap()
+});
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Detail {
@@ -142,6 +160,77 @@ pub fn info_hash(magnet: &str) -> Option<String> {
     BTIH.captures(magnet)
         .and_then(|c| c.get(1))
         .map(|m| m.as_str().to_ascii_lowercase())
+}
+
+/// 从磁力 `dn` 提取具体集数，返回 (展示标签, 起始集, 结束集)。
+/// 电影或没有集数字样的资源返回 None，由调用方保持原顺序。
+pub fn magnet_episode(magnet: &str) -> Option<(String, u32, u32)> {
+    let url = Url::parse(magnet).ok()?;
+    let dn = url
+        .query_pairs()
+        .find(|(k, _)| k.eq_ignore_ascii_case("dn"))
+        .map(|(_, v)| v.into_owned())?;
+    if dn.is_empty() {
+        return None;
+    }
+    let clean = TECH_TOKEN.replace_all(&dn, " ");
+    let num = |s: &str| s.parse::<u32>().ok();
+    let label = |start: u32, end: u32, season: Option<u32>| -> String {
+        match season {
+            Some(s) if start == end => format!("S{s:0>2} E{start:0>2}"),
+            Some(s) => format!("S{s:0>2} E{start:0>2}–E{end:0>2}"),
+            None if start == end => format!("E{start:0>2}"),
+            None => format!("E{start:0>2}–E{end:0>2}"),
+        }
+    };
+    if let Some(c) = SEASON_EP.captures(&clean) {
+        let season = num(c.get(1)?.as_str())?;
+        let start = num(c.get(2)?.as_str())?;
+        let end = c.get(3).and_then(|m| num(m.as_str())).unwrap_or(start);
+        return Some((label(start, end, Some(season)), start, end));
+    }
+    if let Some(c) = CN_RANGE.captures(&clean) {
+        let start = num(c.get(1)?.as_str())?;
+        let end = num(c.get(2)?.as_str())?;
+        return Some((label(start, end, None), start, end));
+    }
+    if let Some(c) = CN_SINGLE.captures(&clean) {
+        let m = c.get(1).or_else(|| c.get(2))?;
+        let n = num(m.as_str())?;
+        return Some((label(n, n, None), n, n));
+    }
+    if let Some(c) = BARE_RANGE.captures(&clean) {
+        let start = num(c.get(1)?.as_str())?;
+        let end = num(c.get(2)?.as_str())?;
+        if start <= 200 && end <= 200 {
+            return Some((label(start, end, None), start, end));
+        }
+    }
+    if let Some(c) = BARE_SINGLE.captures(&clean)
+        && let Some(n) = num(c.get(1)?.as_str())
+        && n <= 200
+    {
+        return Some((label(n, n, None), n, n));
+    }
+    None
+}
+
+/// 集数信息：(展示标签, 起始集, 结束集)
+pub type MagnetEpisode = (String, u32, u32);
+pub type SortedMagnet = (String, Option<MagnetEpisode>);
+
+/// 按磁力文件名里的集数倒序排列（最新集优先），无集数的排在后面并保持原顺序。
+pub fn sort_magnets(magnets: &[String]) -> Vec<SortedMagnet> {
+    let mut out: Vec<_> = magnets
+        .iter()
+        .map(|m| (m.clone(), magnet_episode(m)))
+        .collect();
+    out.sort_by(|a, b| {
+        let ka = a.1.as_ref().map(|(_, start, end)| (*end, *start));
+        let kb = b.1.as_ref().map(|(_, start, end)| (*end, *start));
+        kb.cmp(&ka)
+    });
+    out
 }
 
 pub fn detail(body: &[u8], url: &str) -> Option<Detail> {
@@ -275,5 +364,66 @@ mod tests {
         assert_eq!(episode_label("第1季 第1-15集"), "S01 E01–E15");
         assert_eq!(episode_label("S02E03"), "S02 E03");
         assert_eq!(episode_label("没有"), "集数未标注");
+    }
+
+    fn magnet(name: &str) -> String {
+        let pct = Url::parse_with_params(
+            "magnet:?xt=urn:btih:0000000000000000000000000000000000000000",
+            &[("dn", name)],
+        )
+        .unwrap();
+        pct.into()
+    }
+
+    #[test]
+    fn magnet_episode_parses_real_names() {
+        let cases = [
+            ("凡人修仙传01-04", Some(("E01–E04", 1, 4))),
+            ("凡人修仙传01-04.2160p.60fps", Some(("E01–E04", 1, 4))),
+            ("凡人修仙传25", Some(("E25", 25, 25))),
+            ("凡人修仙传14-16.2160p.60fps", Some(("E14–E16", 14, 16))),
+            ("某剧.S02E03.1080P", Some(("S02 E03", 3, 3))),
+            ("某剧 第1-15集", Some(("E01–E15", 1, 15))),
+            ("某电影.2025.1080P.中字", None),
+        ];
+        for (name, expected) in cases {
+            let got = magnet_episode(&magnet(name));
+            assert_eq!(
+                got,
+                expected.map(|(l, s, e)| (l.to_string(), s, e)),
+                "{name}"
+            );
+        }
+    }
+
+    #[test]
+    fn magnets_are_sorted_by_episode_desc() {
+        let list: Vec<String> = [
+            "凡人修仙传01-04",
+            "凡人修仙传25",
+            "凡人修仙传14-16.2160p.60fps",
+            "凡人修仙传16",
+            "凡人修仙传24",
+        ]
+        .iter()
+        .map(|s| magnet(s))
+        .collect();
+        let labels: Vec<String> = sort_magnets(&list)
+            .into_iter()
+            .map(|(_, ep)| ep.map(|(label, _, _)| label).unwrap_or_default())
+            .collect();
+        assert_eq!(labels, ["E25", "E24", "E16", "E14–E16", "E01–E04"]);
+    }
+
+    #[test]
+    fn movies_keep_original_order() {
+        let list: Vec<String> = ["某电影.A.2025", "某电影.B.2024"]
+            .iter()
+            .map(|s| magnet(s))
+            .collect();
+        let sorted = sort_magnets(&list);
+        assert_eq!(sorted[0].0, list[0]);
+        assert_eq!(sorted[1].0, list[1]);
+        assert!(sorted.iter().all(|(_, ep)| ep.is_none()));
     }
 }

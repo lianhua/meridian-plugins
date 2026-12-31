@@ -105,25 +105,40 @@ mod guest {
                 continue;
             }
             if let Some(item) = parser::detail(&b, &link) {
-                for (index, magnet) in item.magnets.iter().take(MAX_MAGNETS_PER_PAGE).enumerate() {
+                // 剧集按磁力文件名里的集数倒序（最新集在前）；电影/无集数标注保持原顺序。
+                let magnets = parser::sort_magnets(&item.magnets);
+                for (index, (magnet, episode)) in
+                    magnets.into_iter().take(MAX_MAGNETS_PER_PAGE).enumerate()
+                {
                     if out.len() >= MAX_CANDIDATES {
                         break;
                     }
+                    let (title, episode_label) = match episode {
+                        Some((label, _, _)) => (
+                            item.title.replacen(
+                                &format!("【{}】", item.episode),
+                                &format!("【{label}】"),
+                                1,
+                            ),
+                            label,
+                        ),
+                        None => (item.title.clone(), item.episode.clone()),
+                    };
                     let mut extra = serde_json::json!({
                         "published": item.date,
-                        "episode_label": item.episode
+                        "episode_label": episode_label
                     });
-                    if let Some(hash) = parser::info_hash(magnet) {
+                    if let Some(hash) = parser::info_hash(&magnet) {
                         extra["info_hash"] = serde_json::Value::String(hash);
                     }
                     out.push(SearchCandidate {
                         candidate_id: format!("{}:{index}", item.id),
-                        title: item.title.clone(),
+                        title,
                         size_bytes: None,
                         resolution: item.resolution.clone(),
                         source_tag: Some("电影港".into()),
                         subtitle_tag: item.subtitle.clone(),
-                        magnet_or_url: Some(magnet.clone()),
+                        magnet_or_url: Some(magnet),
                         share_code: None,
                         extra_json: Some(extra.to_string()),
                     });
