@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "sections": [
+    {
+      "title": "教父登录",
+      "fields": [
+        {
+          "type": "secret_input",
+          "key": "app_auth",
+          "vault_secret": "app_auth",
+          "label": "app_auth Cookie",
+          "placeholder": "浏览器登录教父后复制的 app_auth Cookie 值"
+        }
+      ],
+      "actions": [
+        { "id": "test", "label": "测试登录", "style": "primary" },
+        { "id": "about", "label": "查看说明" }
+      ]
+    }
+  ]
+}

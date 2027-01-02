@@ -1,0 +1,26 @@
+[plugin]
+id = "org.meridian.jiaofu-search"
+name = "教父资源搜索"
+version = "0.1.0"
+api_version = "1.0"
+runtime = "wasm"
+entry = "plugin.wasm"
+capabilities = ["search"]
+allow_clone = false
+min_meridian_version = "0.1.0"
+description = "登录教父（jiaofu）影视站，按片名搜索磁力资源，自动完成站点 PoW 验证。"
+author = "Community"
+license = "MIT"
+homepage = "https://www.xn--wcv59z.com/"
+
+[permissions]
+http_domains = ["www.xn--wcv59z.com", "xn--wcv59z.com"]
+config_domains = []
+events = []
+secrets = ["app_auth"]
+
+[secret_labels]
+app_auth = "教父登录 Cookie（app_auth）"
+
+[ui]
+schema = "ui/schema.json"
